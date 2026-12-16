@@ -14,8 +14,8 @@ export interface SocialLink {
 }
 
 export const siteConfig = {
-  brandName: 'SUBHARMONIC SESSIONS',
-  shortName: 'SUBHARMONIC',
+  brandName: 'SUB HARMONIC SESSIONS',
+  shortName: 'SUB HARMONIC',
   logoWordmark: subharmonicLogo,
   speakerWireframe,
   region: 'LAFAYETTE, LA',
@@ -48,8 +48,8 @@ export const siteConfig = {
     {
       id: 'rig-live',
       src: rigPhoto2,
-      caption: 'Late night inside the room during Subharmonic Sessions.',
-      alt: 'Subharmonic Sessions DJ booth and stage lighting',
+      caption: 'Late night inside the room during Sub Harmonic Sessions.',
+      alt: 'Sub Harmonic Sessions DJ booth and stage lighting',
     },
   ],
 
@@ -66,7 +66,7 @@ export const siteConfig = {
 
   /**
    * EMAIL COLLECTION CONFIGURATION
-   * Connected to the "Subharmonic Sessions Email List" Google Sheet via Google Apps Script Web App.
+   * Connected to the "Sub Harmonic Sessions Email List" Google Sheet via Google Apps Script Web App.
    */
   emailCapture: {
     webhookUrl:
@@ -74,7 +74,7 @@ export const siteConfig = {
     eyebrow: 'EMAIL LIST',
     heading: 'Stay in the Loop for the Next Session',
     description:
-      'Drop your email to get early flyer drops, lineup announcements, and upcoming Subharmonic Sessions dates around Lafayette.',
+      'Drop your email to get early flyer drops, lineup announcements, and upcoming Sub Harmonic Sessions dates around Lafayette.',
     buttonLabel: 'Join the List',
     privacyNote: 'No spam — flyer announcement and two reminders only, we promise!',
   },
@@ -86,7 +86,7 @@ export const siteConfig = {
       href: 'https://instagram.com/_littlesounds',
     },
     {
-      label: 'Subharmonic Sessions IV on Posh',
+      label: 'Sub Harmonic Sessions IV on Posh',
       handle: 'posh.vip/e/subharmonic-sessions-iv',
       href: 'https://posh.vip/e/subharmonic-sessions-iv',
     },

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Menu, X, Mail } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 
-export type PageRoute = 'portal' | 'home' | 'past';
+export type PageRoute = 'portal' | 'home' | 'residents' | 'past';
 
 interface NavbarProps {
   currentPage: PageRoute;
@@ -12,6 +12,7 @@ interface NavbarProps {
 
 const navItems: { id: Exclude<PageRoute, 'portal'>; label: string }[] = [
   { id: 'home', label: 'Current / Vol. IV' },
+  { id: 'residents', label: 'Residents' },
   { id: 'past', label: 'Past Sessions' },
 ];
 
@@ -27,18 +28,18 @@ export function Navbar({ currentPage, onNavigate, onJumpToEmail }: NavbarProps) 
     <>
       <header className="site-header">
         <div className="container site-header__centered">
-          {/* Centered Subharmonic Sessions Wordmark Over the Top */}
+          {/* Centered Sub Harmonic Sessions Wordmark Over the Top */}
           <div className="site-header__brand-row">
             <button
               id="nav-brand-portal"
               type="button"
               className="brand-mark brand-mark--centered"
               onClick={() => handleNav('portal')}
-              aria-label="Subharmonic Sessions Entrance"
+              aria-label="Sub Harmonic Sessions Entrance"
             >
               <img
                 src={siteConfig.logoWordmark}
-                alt="Subharmonic Sessions"
+                alt="Sub Harmonic Sessions"
                 className="brand-mark__logo"
               />
             </button>

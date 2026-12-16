@@ -90,7 +90,7 @@ export const pastSessions: PastSession[] = [
     tabLabel: 'Vol. 3 — Tsunami',
     shortLabel: 'VOLUME 3',
     editionNumber: '03',
-    title: 'Subharmonic Sessions Volume 3',
+    title: 'Sub Harmonic Sessions Volume 3',
     date: 'November 27, 2026',
     time: '10:00 PM – 2:00 AM',
     venue: 'Tsunami',
@@ -100,7 +100,7 @@ export const pastSessions: PastSession[] = [
       'Downtown Lafayette takeover on Jefferson Street headlined by Nashville DnB producer Souljunk with Subcybin, Eye10, Holly Jean, and Toro.',
     flyer: {
       image: flyerVol3,
-      alt: 'Subharmonic Sessions Volume 3 official flyer at Tsunami in Lafayette, LA',
+      alt: 'Sub Harmonic Sessions Volume 3 official flyer at Tsunami in Lafayette, LA',
       caption: 'Volume 3 Official Flyer — Tsunami (Nov 27, 2026)',
     },
     extras: [
@@ -108,7 +108,7 @@ export const pastSessions: PastSession[] = [
         id: 'vol-3-emblem',
         title: 'Volume 3 Seal',
         image: emblemVol3,
-        alt: 'Subharmonic Sessions Volume 3 circular emblem',
+        alt: 'Sub Harmonic Sessions Volume 3 circular emblem',
       },
     ],
     artists: [
@@ -178,7 +178,7 @@ export const pastSessions: PastSession[] = [
     tabLabel: 'Vol. 2 — Freetown',
     shortLabel: 'VOLUME 2',
     editionNumber: '02',
-    title: 'Subharmonic Sessions Volume 2',
+    title: 'Sub Harmonic Sessions Volume 2',
     date: 'October 9, 2026',
     time: '8:00 PM – 2:00 AM',
     venue: 'Freetown Boom Boom Room',
@@ -188,7 +188,7 @@ export const pastSessions: PastSession[] = [
       'Back at Freetown Boom Boom Room for Volume 2—headlined by Trippin Sax at midnight with Gzzrd, D.PAD, Diskade, BA$H, and SoL.',
     flyer: {
       image: flyerVol2,
-      alt: 'Subharmonic Sessions Volume 2 notebook set times flyer for Oct 9 at Freetown Boom Boom Room',
+      alt: 'Sub Harmonic Sessions Volume 2 notebook set times flyer for Oct 9 at Freetown Boom Boom Room',
       caption: 'Volume 2 Set Times Flyer — Freetown Boom Boom Room (Oct 9, 2026)',
     },
     artists: [
@@ -200,7 +200,7 @@ export const pastSessions: PastSession[] = [
         setSlot: '12:00 AM – 1:00 AM',
         origin: 'Louisiana',
         genres: ['Live Sax', 'Bass', 'Electronic'],
-        bio: 'Headlined Subharmonic Sessions Volume 2 in the midnight slot at Freetown Boom Boom Room.',
+        bio: 'Headlined Sub Harmonic Sessions Volume 2 in the midnight slot at Freetown Boom Boom Room.',
         thumbImage: thumbTrippinSax,
         cardImage: bioTrippinSax,
         cardAlt: 'Volume 2 notebook spotlight card for Trippin Sax',
@@ -273,17 +273,17 @@ export const pastSessions: PastSession[] = [
     tabLabel: 'Vol. 1 — Freetown',
     shortLabel: 'VOLUME 1',
     editionNumber: '01',
-    title: 'Subharmonic Sessions Volume 1',
+    title: 'Sub Harmonic Sessions Volume 1',
     date: 'September 4, 2026',
     time: '8:00 PM – 2:00 AM',
     venue: 'Freetown Boom Boom Room',
     address: '300 McKinley St., Lafayette, LA 70501',
     presenters: 'Little Sounds × Duck N’ Moose Productions × Farrington Enterprises',
     summary:
-      'The very first Subharmonic Sessions at Freetown Boom Boom Room—headlined by Special Guest Tree Gaud alongside Subcybin, OhNoItsDoug, MC1R, and Chilly Nelson.',
+      'The very first Sub Harmonic Sessions at Freetown Boom Boom Room—headlined by Special Guest Tree Gaud alongside Subcybin, OhNoItsDoug, MC1R, and Chilly Nelson.',
     flyer: {
       image: flyerVol1,
-      alt: 'Subharmonic Sessions Volume 1 original flyer for Sept 4 at Freetown Boom Boom Room featuring Chilly Nelson, MC1R, Subcybin, Special Guest, and OhNoItsDoug',
+      alt: 'Sub Harmonic Sessions Volume 1 original flyer for Sept 4 at Freetown Boom Boom Room featuring Chilly Nelson, MC1R, Subcybin, Special Guest, and OhNoItsDoug',
       caption: 'Volume 1 Official Flyer — Freetown Boom Boom Room (Sept 4, 2026)',
     },
     extras: [
@@ -291,7 +291,7 @@ export const pastSessions: PastSession[] = [
         id: 'vol-1-showcase',
         title: 'Little Sounds Showcase',
         image: flyerShowcase,
-        alt: 'Subharmonic Sessions Sound System Showcase graphic',
+        alt: 'Sub Harmonic Sessions Sound System Showcase graphic',
       },
     ],
     artists: [
@@ -303,7 +303,7 @@ export const pastSessions: PastSession[] = [
         setSlot: '12:00 AM – 1:00 AM',
         origin: 'Gulf Coast',
         genres: ['Deep Dubstep', '140', 'Bass'],
-        bio: 'Surprise Special Guest headliner for the midnight slot at the very first Subharmonic Sessions at Freetown Boom Boom Room.',
+        bio: 'Surprise Special Guest headliner for the midnight slot at the very first Sub Harmonic Sessions at Freetown Boom Boom Room.',
       },
       {
         id: 'v1-subcybin',
@@ -328,7 +328,7 @@ export const pastSessions: PastSession[] = [
         setSlot: '1:00 AM – 2:00 AM',
         origin: 'Louisiana',
         genres: ['Bass', 'Dubstep', 'Electronic'],
-        bio: 'Closed out the inaugural Subharmonic Sessions in the 1–2 AM slot at Freetown Boom Boom Room.',
+        bio: 'Closed out the inaugural Sub Harmonic Sessions in the 1–2 AM slot at Freetown Boom Boom Room.',
       },
       {
         id: 'v1-mc1r',

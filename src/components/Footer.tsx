@@ -61,6 +61,15 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
                 <button
                   type="button"
                   className="footer-link-btn"
+                  onClick={() => onNavigate('residents')}
+                >
+                  Resident DJs
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="footer-link-btn"
                   onClick={() => onNavigate('past')}
                 >
                   Past Sessions (Vol. 1 – Vol. 3)
@@ -104,7 +113,7 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 Subharmonic Sessions • Little Sounds × Duck N’ Moose Productions</span>
+          <span>© 2026 Sub Harmonic Sessions • Little Sounds × Duck N’ Moose Productions</span>
           <span>Lafayette, LA • {siteConfig.tagline}</span>
         </div>
       </div>

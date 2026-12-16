@@ -29,12 +29,12 @@ export function LandingPortal({ onEnter }: LandingPortalProps) {
   return (
     <main className="portal-page">
       <div className="portal-frame">
-        {/* Top Centered Masthead — Just Subharmonic Sessions */}
+        {/* Top Centered Masthead — Just Sub Harmonic Sessions */}
         <header className="portal-top">
           <h1 className="portal-title">
             <img
               src={siteConfig.logoWordmark}
-              alt="Subharmonic Sessions"
+              alt="Sub Harmonic Sessions"
               className="portal-wordmark"
             />
           </h1>
@@ -47,7 +47,7 @@ export function LandingPortal({ onEnter }: LandingPortalProps) {
         </header>
 
         {/* Centerpiece — Wireframe Horn Speaker Rig + Enter Button */}
-        <section className="portal-center" aria-label="Enter Subharmonic Sessions">
+        <section className="portal-center" aria-label="Enter Sub Harmonic Sessions">
           <div className="portal-rig-wrap">
             <img
               src={siteConfig.speakerWireframe}

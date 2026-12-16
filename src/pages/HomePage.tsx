@@ -89,7 +89,7 @@ export function HomePage({
         {
           id: 'v4-giveaway',
           src: currentSession.giveaway.image,
-          alt: 'Subharmonic Sessions IV Posh RSVP merch giveaway flyer',
+          alt: 'Sub Harmonic Sessions IV Posh RSVP merch giveaway flyer',
           title: currentSession.giveaway.title,
           edition: 'SESSION IV GIVEAWAY',
           date: 'Winner announced 12/18/26',
@@ -119,7 +119,7 @@ export function HomePage({
             <h1 className="hero__logo-lockup">
               <img
                 src={siteConfig.logoWordmark}
-                alt="Subharmonic Sessions"
+                alt="Sub Harmonic Sessions"
                 className="hero__logo-img"
               />
               <span
@@ -261,7 +261,7 @@ export function HomePage({
               type="button"
               className="current-flyer-frame__btn"
               onClick={openCurrentFlyer}
-              aria-label="Inspect full-screen Subharmonic Sessions IV flyer"
+              aria-label="Inspect full-screen Sub Harmonic Sessions IV flyer"
             >
               <img
                 src={currentSession.flyer.src}
@@ -300,7 +300,7 @@ export function HomePage({
           <div className="section-head">
             <div className="section-head__left">
               <span className="mono-label mono-label--red">
-                LINEUP // SUBHARMONIC SESSIONS {currentSession.editionNumber}
+                LINEUP // SUB HARMONIC SESSIONS {currentSession.editionNumber}
               </span>
               <h2 className="display-h2">All Current DJs</h2>
               <p className="section-head__desc">
@@ -332,7 +332,7 @@ export function HomePage({
                   src: p.cardImage,
                   alt: p.cardAlt,
                   title: `${p.name} — Session IV (B2B)`,
-                  edition: 'SUBHARMONIC SESSIONS IV',
+                  edition: 'SUB HARMONIC SESSIONS IV',
                   lineup: p.genres.join(' · '),
                   notes: p.bio,
                 }));
@@ -436,7 +436,7 @@ export function HomePage({
                               src: dj.cardImage!,
                               alt: dj.cardAlt ?? `${dj.name} artist card`,
                               title: `${dj.name} — Session IV`,
-                              edition: 'SUBHARMONIC SESSIONS IV',
+                              edition: 'SUB HARMONIC SESSIONS IV',
                               lineup: dj.genres.join(' · '),
                               notes: `${dj.bio} Art by @magii.png.`,
                             },
@@ -500,7 +500,7 @@ export function HomePage({
                                       src: dj.cardImage!,
                                       alt: dj.cardAlt ?? `${dj.name} artist card`,
                                       title: `${dj.name} — Session IV`,
-                                      edition: 'SUBHARMONIC SESSIONS IV',
+                                      edition: 'SUB HARMONIC SESSIONS IV',
                                       lineup: dj.genres.join(' · '),
                                       notes: dj.bio,
                                     },

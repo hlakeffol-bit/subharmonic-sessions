@@ -95,7 +95,7 @@ export function PastSessionsPage({
             </div>
           </div>
 
-          <div className="session-switcher" role="tablist" aria-label="Choose a past Subharmonic Session">
+          <div className="session-switcher" role="tablist" aria-label="Choose a past Sub Harmonic Session">
             {pastSessions.map((item) => {
               const isActive = item.id === session.id;
               return (

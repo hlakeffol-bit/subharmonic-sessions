@@ -51,7 +51,7 @@ export interface CurrentDJ {
 export const currentSession = {
   editionNumber: 'IV',
   editionLabel: 'SESSION IV',
-  title: 'Subharmonic Sessions IV',
+  title: 'Sub Harmonic Sessions IV',
   presentedBy: 'Little Sounds × Duck N’ Moose Productions',
   dateDisplay: 'Friday, December 18, 2026',
   dateShort: '12 / 18 / 26',
@@ -77,7 +77,7 @@ export const currentSession = {
     'Little Sounds and Duck N’ Moose collab to bring Dublink, Yodev, Animal Drums, Gzzrd × Subcybin, Sol, and Snupi to Lafayette. Bringing full production out to The Pit for Session IV.',
   flyer: {
     src: flyerVol4,
-    alt: 'Official Subharmonic Sessions IV flyer — 12/18/26 at The Pit featuring Dublink, Yodev, Animal Drums, Gzzrd x Subcybin, Sol, and Snupi',
+    alt: 'Official Sub Harmonic Sessions IV flyer — 12/18/26 at The Pit featuring Dublink, Yodev, Animal Drums, Gzzrd x Subcybin, Sol, and Snupi',
     artistCredit: '@magii.png',
     editionTag: 'CURRENT FLYER // SESSION IV',
   },
@@ -97,7 +97,7 @@ export const currentSession = {
       bio: 'Headlining Session IV at The Pit—deep dubstep and 140 producer with releases on Duploc, Sacred Hive, and The Dub Emporium.',
       thumbImage: thumbDublink,
       cardImage: cardDublink,
-      cardAlt: 'Subharmonic Sessions IV artist card for Dublink by @magii.png',
+      cardAlt: 'Sub Harmonic Sessions IV artist card for Dublink by @magii.png',
       links: [
         { label: 'dublink.net', href: 'https://www.dublink.net/' },
         { label: 'SoundCloud', href: 'https://soundcloud.com/search?q=dublink' },
@@ -112,7 +112,7 @@ export const currentSession = {
       bio: 'Bringing deepbass, 140, and dubstep down from Paducah, Kentucky for direct support at The Pit.',
       thumbImage: thumbYodev,
       cardImage: cardYodev,
-      cardAlt: 'Subharmonic Sessions IV artist card for Yodev by @magii.png',
+      cardAlt: 'Sub Harmonic Sessions IV artist card for Yodev by @magii.png',
       links: [{ label: 'SoundCloud', href: 'https://soundcloud.com/search?q=yodev' }],
     },
     {
@@ -121,10 +121,10 @@ export const currentSession = {
       billing: 'FEATURED',
       origin: '???',
       genres: ['Dubstep'],
-      bio: 'Weapon choice: Dubstep. Origin: ??? — pulling up to The Pit for Subharmonic Sessions IV.',
+      bio: 'Weapon choice: Dubstep. Origin: ??? — pulling up to The Pit for Sub Harmonic Sessions IV.',
       thumbImage: thumbAnimalDrums,
       cardImage: cardAnimalDrums,
-      cardAlt: 'Subharmonic Sessions IV artist card for Animal Drums by @magii.png',
+      cardAlt: 'Sub Harmonic Sessions IV artist card for Animal Drums by @magii.png',
     },
     {
       id: 'gzzrd-x-subcybin',
@@ -139,10 +139,10 @@ export const currentSession = {
           name: 'GZZRD',
           origin: 'Baton Rouge, LA',
           genres: ['Deep Dub', '140', 'Trap'],
-          bio: 'Baton Rouge producer and DJ bringing Deep Dub, 140, and Trap. Returning to Subharmonic Sessions after closing out Volume 2 at Freetown Boom Boom Room.',
+          bio: 'Baton Rouge producer and DJ bringing Deep Dub, 140, and Trap. Returning to Sub Harmonic Sessions after closing out Volume 2 at Freetown Boom Boom Room.',
           thumbImage: thumbGzzrd,
           cardImage: cardGzzrd,
-          cardAlt: 'Subharmonic Sessions IV artist card for Gzzrd by @magii.png',
+          cardAlt: 'Sub Harmonic Sessions IV artist card for Gzzrd by @magii.png',
         },
         {
           id: 'subcybin',
@@ -152,7 +152,7 @@ export const currentSession = {
           bio: 'Emerging in 2019 from Lafayette, Louisiana, SUBCYBIN (Dylan Fryoux) blends left field, deep dubstep, 140, drum & bass, and UKG around one message: “Expand consciousness through sound.”',
           thumbImage: thumbSubcybinV4,
           cardImage: cardSubcybinV4,
-          cardAlt: 'Subharmonic Sessions IV artist card for Subcybin by @magii.png',
+          cardAlt: 'Sub Harmonic Sessions IV artist card for Subcybin by @magii.png',
           links: [
             { label: 'SoundCloud', href: 'https://soundcloud.com/subcybin_bass' },
             { label: 'EPK', href: 'https://epkbuilder.com/site/subcybin' },
@@ -169,7 +169,7 @@ export const currentSession = {
       bio: '“Sounds of Light” — Lafayette selector bringing downtempo and triphop vibes back after opening Volume 2.',
       thumbImage: thumbSolV4,
       cardImage: cardSol,
-      cardAlt: 'Subharmonic Sessions IV artist card for SoL by @magii.png',
+      cardAlt: 'Sub Harmonic Sessions IV artist card for SoL by @magii.png',
     },
     {
       id: 'snupi',
@@ -177,10 +177,10 @@ export const currentSession = {
       billing: 'SUPPORT',
       origin: 'New Orleans, LA',
       genres: ['Dubstep', 'Experimental Bass', 'UKG'],
-      bio: 'New Orleans selector bringing dubstep, experimental bass, and UKG to The Pit for Subharmonic Sessions IV.',
+      bio: 'New Orleans selector bringing dubstep, experimental bass, and UKG to The Pit for Sub Harmonic Sessions IV.',
       thumbImage: thumbSnupi,
       cardImage: cardSnupi,
-      cardAlt: 'Subharmonic Sessions IV artist card for Snupi by @magii.png',
+      cardAlt: 'Sub Harmonic Sessions IV artist card for Snupi by @magii.png',
     },
   ] as CurrentDJ[],
 };

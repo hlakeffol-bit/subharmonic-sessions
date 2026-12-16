@@ -100,8 +100,8 @@ export function EmailSignup() {
       setStatus({
         type: 'success',
         message: duplicate
-          ? `${cleanedEmail} is already on the Subharmonic Sessions email list.`
-          : `You’re on the list (${cleanedEmail}). We’ll hit you first when the next Subharmonic Sessions flyer drops.`,
+          ? `${cleanedEmail} is already on the Sub Harmonic Sessions email list.`
+          : `You’re on the list (${cleanedEmail}). We’ll hit you first when the next Sub Harmonic Sessions flyer drops.`,
       });
     } catch {
       setStatus({

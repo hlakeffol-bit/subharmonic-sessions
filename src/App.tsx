@@ -5,6 +5,7 @@ import { FlyerLightbox, type LightboxItem } from './components/FlyerLightbox';
 import { LandingPortal } from './pages/LandingPortal';
 import { HomePage } from './pages/HomePage';
 import { PastSessionsPage } from './pages/PastSessionsPage';
+import { ResidentsPage } from './pages/ResidentsPage';
 import { pastSessions, type PastSessionId } from './data/pastSessions';
 
 function parseHashState(): { page: PageRoute; pastId: PastSessionId } {
@@ -18,6 +19,10 @@ function parseHashState(): { page: PageRoute; pastId: PastSessionId } {
     hash === 'email-signup'
   ) {
     return { page: 'home', pastId: 'vol-3' };
+  }
+
+  if (hash === 'residents' || hash === 'resident-djs' || hash === 'resident') {
+    return { page: 'residents', pastId: 'vol-3' };
   }
 
   if (hash === 'past/vol-1' || hash === 'vol-1') {
@@ -65,12 +70,14 @@ export function App() {
 
   useEffect(() => {
     if (page === 'portal') {
-      document.title = 'SUBHARMONIC SESSIONS';
+      document.title = 'SUB HARMONIC SESSIONS';
+    } else if (page === 'residents') {
+      document.title = 'Resident DJs — SUB HARMONIC SESSIONS';
     } else if (page === 'home') {
-      document.title = 'SUBHARMONIC SESSIONS IV — Current Flyer & Lineup';
+      document.title = 'SUB HARMONIC SESSIONS IV — Current Flyer & Lineup';
     } else {
       const currentPast = pastSessions.find((s) => s.id === activePastSession);
-      document.title = `${currentPast?.title ?? 'Past Sessions'} — SUBHARMONIC SESSIONS`;
+      document.title = `${currentPast?.title ?? 'Past Sessions'} — SUB HARMONIC SESSIONS`;
     }
   }, [page, activePastSession]);
 
@@ -81,7 +88,9 @@ export function App() {
         ? '#/'
         : nextPage === 'home'
           ? '#/current'
-          : `#/past/${activePastSession}`;
+          : nextPage === 'residents'
+            ? '#/residents'
+            : `#/past/${activePastSession}`;
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
@@ -144,6 +153,14 @@ export function App() {
         <HomePage
           onOpenPastSession={openPastSession}
           onJumpToEmail={jumpToEmail}
+          onOpenLightbox={openLightbox}
+        />
+      )}
+
+      {page === 'residents' && (
+        <ResidentsPage
+          onNavigate={navigateTo}
+          onOpenPastSession={openPastSession}
           onOpenLightbox={openLightbox}
         />
       )}
