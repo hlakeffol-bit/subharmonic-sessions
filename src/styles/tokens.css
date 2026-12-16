@@ -160,6 +160,13 @@
   border-bottom-color: hsla(46, 92%, 57%, 0.4);
 }
 
+.session-theme-vol3 .nav-link--active,
+.session-theme-vol3 .nav-link--active:hover {
+  background-color: hsla(46, 92%, 57%, 0.14);
+  border-color: hsl(46, 92%, 57%);
+  color: hsl(48, 98%, 74%);
+}
+
 .session-theme-vol3 .display-h1,
 .session-theme-vol3 .display-h2,
 .session-theme-vol3 .display-h3 {
@@ -445,6 +452,13 @@
 .session-theme-vol1 .btn--primary:hover {
   background-color: #ffffff;
   color: #050505;
+}
+
+.session-theme-vol1 .nav-link--active,
+.session-theme-vol1 .nav-link--active:hover {
+  background-color: hsla(40, 18%, 94%, 0.12);
+  border-color: var(--bg-bone);
+  color: var(--text-primary);
 }
 
 .session-theme-vol1 .tag--red {
