@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Navbar, type PageRoute } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FlyerLightbox, type LightboxItem } from './components/FlyerLightbox';
@@ -78,6 +78,8 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  const isFirstRoute = useRef(true);
+
   useEffect(() => {
     if (page === 'portal') {
       document.title = 'SUB HARMONIC SESSIONS';
@@ -92,6 +94,25 @@ export function App() {
     } else {
       const currentPast = pastSessions.find((s) => s.id === activePastSession);
       document.title = `${currentPast?.title ?? 'Past Sessions'} — SUB HARMONIC SESSIONS`;
+    }
+
+    if (isFirstRoute.current) {
+      isFirstRoute.current = false;
+      return;
+    }
+
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === 'function') {
+      const routePath =
+        page === 'portal'
+          ? '/'
+          : page === 'past'
+            ? `/past/${activePastSession}`
+            : `/${page === 'home' ? 'current' : page}`;
+      gtag('event', 'page_view', {
+        page_path: routePath,
+        page_title: document.title,
+      });
     }
   }, [page, activePastSession]);
 
