@@ -129,7 +129,7 @@ export const currentSession = {
     {
       id: 'gzzrd-x-subcybin',
       name: 'GZZRD × SUBCYBIN',
-      billing: 'B2B',
+      billing: 'FEATURED',
       origin: 'Baton Rouge & New Orleans, LA',
       genres: ['Deep Dub', '140', 'Trap', 'Left Field', 'Deep Dubstep'],
       bio: 'Back-to-back set from Baton Rouge’s Gzzrd and Subcybin.',
@@ -163,7 +163,7 @@ export const currentSession = {
     {
       id: 'sol',
       name: 'SOL',
-      billing: 'SUPPORT',
+      billing: 'FEATURED',
       origin: 'Lafayette, LA',
       genres: ['Downtempo', 'Triphop'],
       bio: '“Sounds of Light” — Lafayette selector bringing downtempo and triphop vibes back after opening Volume 2.',
@@ -174,7 +174,7 @@ export const currentSession = {
     {
       id: 'snupi',
       name: 'SNUPI',
-      billing: 'SUPPORT',
+      billing: 'FEATURED',
       origin: 'New Orleans, LA',
       genres: ['Dubstep', 'Experimental Bass', 'UKG'],
       bio: 'New Orleans selector bringing dubstep, experimental bass, and UKG to The Pit for Sub Harmonic Sessions IV.',

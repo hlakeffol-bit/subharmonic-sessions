@@ -169,3 +169,8 @@ export const residentDjs: ResidentDJ[] = [
     ],
   },
 ];
+
+export function isResidentDj(idOrName: string): boolean {
+  const normalized = idOrName.trim().toLowerCase().replace(/^v\d+-/, '');
+  return residentDjs.some((dj) => dj.id === normalized || dj.name.toLowerCase() === normalized);
+}

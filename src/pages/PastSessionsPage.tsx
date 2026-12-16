@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowUpRight, Maximize2, MapPin, Calendar, Clock } from 'lucide-react';
 import { pastSessions, type PastSessionId } from '../data/pastSessions';
+import { isResidentDj } from '../data/residents';
 import { EmailSignup } from '../components/EmailSignup';
 import type { LightboxItem } from '../components/FlyerLightbox';
 import type { PageRoute } from '../components/Navbar';
@@ -247,6 +248,9 @@ export function PastSessionsPage({
                     <div className="alumni-card__body">
                       <div className="alumni-card__meta">
                         <span className="tag tag--red">{artist.role}</span>
+                        {isResidentDj(artist.name) && (
+                          <span className="tag tag--amber">Resident DJ</span>
+                        )}
                         {artist.setSlot && <span className="tag">{artist.setSlot}</span>}
                         <span className="mono-label">{artist.origin}</span>
                       </div>

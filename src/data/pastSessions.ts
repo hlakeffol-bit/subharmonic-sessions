@@ -208,7 +208,7 @@ export const pastSessions: PastSession[] = [
       {
         id: 'v2-gzzrd',
         name: 'GZZRD',
-        role: 'Closing Set',
+        role: 'Featured',
         setSlot: '1:00 AM – 2:00 AM',
         origin: 'South Louisiana',
         genres: ['Trap', 'Dubstep', 'Bass'],
@@ -232,7 +232,7 @@ export const pastSessions: PastSession[] = [
       {
         id: 'v2-diskade',
         name: 'DISKADE',
-        role: 'Support',
+        role: 'Featured',
         setSlot: '10:00 PM – 11:00 PM',
         origin: 'Shreveport, LA',
         genres: ['Dark Bass', 'Sound Design', 'Electronic'],
@@ -244,7 +244,7 @@ export const pastSessions: PastSession[] = [
       {
         id: 'v2-bash',
         name: 'BA$H',
-        role: 'Support',
+        role: 'Featured',
         setSlot: '9:00 PM – 10:00 PM',
         origin: 'Louisiana',
         genres: ['2016 Electro', 'Dance', 'Electronic'],
@@ -256,7 +256,7 @@ export const pastSessions: PastSession[] = [
       {
         id: 'v2-sol',
         name: 'SOL',
-        role: 'Opening Set',
+        role: 'Featured',
         setSlot: '8:00 PM – 9:00 PM',
         origin: 'Lafayette, LA',
         genres: ['Downtempo', 'Experimental Bass', 'Trip-Hop'],
@@ -298,7 +298,7 @@ export const pastSessions: PastSession[] = [
       {
         id: 'v1-tree-gaud',
         name: 'TREE GAUD',
-        role: 'Headliner · Special Guest',
+        role: 'Headliner',
         isHeadliner: true,
         setSlot: '12:00 AM – 1:00 AM',
         origin: 'Gulf Coast',
@@ -324,7 +324,7 @@ export const pastSessions: PastSession[] = [
       {
         id: 'v1-ohnoitsdoug',
         name: 'OHNOITSDOUG',
-        role: 'Closing Set',
+        role: 'Featured',
         setSlot: '1:00 AM – 2:00 AM',
         origin: 'Louisiana',
         genres: ['Bass', 'Dubstep', 'Electronic'],
@@ -333,7 +333,7 @@ export const pastSessions: PastSession[] = [
       {
         id: 'v1-mc1r',
         name: 'MC1R',
-        role: 'Support',
+        role: 'Featured',
         setSlot: '10:00 PM – 11:00 PM',
         origin: 'Louisiana',
         genres: ['House', 'DnB', '140 Dub', 'Downtempo', 'Techno'],
@@ -345,7 +345,7 @@ export const pastSessions: PastSession[] = [
       {
         id: 'v1-chilly-nelson',
         name: 'CHILLY NELSON',
-        role: 'Opening Set',
+        role: 'Featured',
         setSlot: '9:00 PM – 10:00 PM',
         origin: 'Gulf Coast / Lafayette, LA',
         genres: ['Underground House', 'Disco', 'Techno', 'Open Format'],

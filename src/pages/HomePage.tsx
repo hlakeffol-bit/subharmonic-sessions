@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Maximize2, MapPin, Mail, Gift } from 'lucide-
 import { currentSession } from '../data/currentSession';
 import { pastSessions, type PastSessionId } from '../data/pastSessions';
 import { siteConfig } from '../data/siteConfig';
+import { isResidentDj } from '../data/residents';
 import { EmailSignup } from '../components/EmailSignup';
 import type { LightboxItem } from '../components/FlyerLightbox';
 
@@ -381,6 +382,9 @@ export function HomePage({
                             </p>
 
                             <div className="dj-card__tags">
+                              {isResidentDj(person.id) && (
+                                <span className="tag tag--amber">Resident DJ</span>
+                              )}
                               {person.genres.map((g) => (
                                 <span key={g} className="tag">
                                   {g}
@@ -456,9 +460,14 @@ export function HomePage({
 
                   <div className="dj-card__content">
                     <div className="dj-card__top">
-                      <span className={`tag ${isHeadliner ? 'tag--red' : ''}`}>
-                        0{index + 1} // {dj.billing}
-                      </span>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' }}>
+                        <span className={`tag ${isHeadliner ? 'tag--red' : ''}`}>
+                          0{index + 1} // {dj.billing}
+                        </span>
+                        {isResidentDj(dj.id) && (
+                          <span className="tag tag--amber">Resident DJ</span>
+                        )}
+                      </div>
                       <span className="dj-card__origin">{dj.origin}</span>
                     </div>
 
