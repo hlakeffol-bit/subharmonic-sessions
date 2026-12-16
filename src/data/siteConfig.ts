@@ -70,7 +70,7 @@ export const siteConfig = {
    */
   emailCapture: {
     webhookUrl:
-      'https://script.google.com/macros/s/AKfycbwAFrHtFfF8RG30giUXL_DiGtmR4y-oy1HwA7HejcvUd_RzBLH-YFBRp1h1HG5auJWouw/exec',
+      'https://script.google.com/macros/s/AKfycbzWf4hga4nOPAu1JhDLMYl3dZ5oAUDMOHqb3I-_s3M0LW4EPaF0XMXuugTYA2xYDwrH/exec',
     eyebrow: 'EMAIL LIST',
     heading: 'Stay in the Loop for the Next Session',
     description:
