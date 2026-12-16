@@ -312,17 +312,14 @@ button {
 
 .mobile-drawer {
   display: none;
-  position: fixed;
-  top: 72px;
-  left: 0;
-  right: 0;
+  width: 100%;
   background: hsl(0, 0%, 4%);
-  border-bottom: 1px solid var(--border-medium);
-  padding: 1.25rem var(--gutter) 1.5rem;
-  z-index: 39;
+  border-top: 1px solid var(--border-subtle);
+  padding: 1rem var(--gutter) 1.35rem;
   flex-direction: column;
-  gap: 0.5rem;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85);
+  gap: 0.45rem;
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
 }
 
 .mobile-drawer.is-open {

@@ -83,32 +83,31 @@ export function Navbar({ currentPage, onNavigate, onJumpToEmail }: NavbarProps) 
             </button>
           </nav>
         </div>
-      </header>
-
-      <div className={`mobile-drawer ${mobileOpen ? 'is-open' : ''}`} role="dialog" aria-label="Mobile menu">
-        {navItems.map((item) => (
+        <div className={`mobile-drawer ${mobileOpen ? 'is-open' : ''}`} role="dialog" aria-label="Mobile menu">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`nav-link ${currentPage === item.id ? 'nav-link--active' : ''}`}
+              onClick={() => handleNav(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
           <button
-            key={item.id}
             type="button"
-            className={`nav-link ${currentPage === item.id ? 'nav-link--active' : ''}`}
-            onClick={() => handleNav(item.id)}
+            className="btn btn--primary"
+            style={{ marginTop: '0.5rem' }}
+            onClick={() => {
+              setMobileOpen(false);
+              onJumpToEmail();
+            }}
           >
-            {item.label}
+            <Mail size={15} aria-hidden="true" />
+            Join Email List
           </button>
-        ))}
-        <button
-          type="button"
-          className="btn btn--primary"
-          style={{ marginTop: '0.5rem' }}
-          onClick={() => {
-            setMobileOpen(false);
-            onJumpToEmail();
-          }}
-        >
-          <Mail size={15} aria-hidden="true" />
-          Join Email List
-        </button>
-      </div>
+        </div>
+      </header>
     </>
   );
 }
