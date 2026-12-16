@@ -43,15 +43,6 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
                 <button
                   type="button"
                   className="footer-link-btn"
-                  onClick={() => onNavigate('portal')}
-                >
-                  Entrance Screen
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="footer-link-btn"
                   onClick={() => onNavigate('home')}
                 >
                   Current Session IV &amp; DJs

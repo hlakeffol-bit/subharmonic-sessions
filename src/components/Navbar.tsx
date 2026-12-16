@@ -36,8 +36,8 @@ export function Navbar({ currentPage, onNavigate, onJumpToEmail }: NavbarProps) 
               id="nav-brand-portal"
               type="button"
               className="brand-mark brand-mark--centered"
-              onClick={() => handleNav('portal')}
-              aria-label="Sub Harmonic Sessions Entrance"
+              onClick={() => handleNav('home')}
+              aria-label="Sub Harmonic Sessions — Current Session IV"
             >
               <img
                 src={siteConfig.logoWordmark}
