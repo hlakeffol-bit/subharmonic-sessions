@@ -66,11 +66,11 @@ export const siteConfig = {
 
   /**
    * EMAIL COLLECTION CONFIGURATION
-   * Paste a Formspree endpoint (e.g. "https://formspree.io/f/yourFormId") or webhook URL below.
-   * When left empty, signups save locally with one-click CSV export for testing.
+   * Connected to the "Subharmonic Sessions Email List" Google Sheet via Google Apps Script Web App.
    */
   emailCapture: {
-    webhookUrl: '',
+    webhookUrl:
+      'https://script.google.com/macros/s/AKfycbwAFrHtFfF8RG30giUXL_DiGtmR4y-oy1HwA7HejcvUd_RzBLH-YFBRp1h1HG5auJWouw/exec',
     eyebrow: 'EMAIL LIST',
     heading: 'Stay in the Loop for the Next Session',
     description:

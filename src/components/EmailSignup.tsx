@@ -1,25 +1,13 @@
-import { useEffect, useState } from 'react';
-import { CheckCircle2, AlertCircle, Download, Mail, Users } from 'lucide-react';
+import { useState } from 'react';
+import { CheckCircle2, AlertCircle, Mail } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 
-interface StoredSubscriber {
+interface SignupPayload {
   email: string;
   name: string;
   city: string;
+  source: string;
   joinedAt: string;
-}
-
-const STORAGE_KEY = 'subharmonic_sessions_subscribers_v1';
-
-function readSubscribers(): StoredSubscriber[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
 }
 
 export function EmailSignup() {
@@ -30,12 +18,6 @@ export function EmailSignup() {
   const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
-  const [subscribers, setSubscribers] = useState<StoredSubscriber[]>([]);
-  const [showList, setShowList] = useState(false);
-
-  useEffect(() => {
-    setSubscribers(readSubscribers());
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,74 +31,86 @@ export function EmailSignup() {
       return;
     }
 
+    const endpoint = (
+      (import.meta.env.VITE_EMAIL_WEBHOOK_URL as string | undefined) ||
+      emailCapture.webhookUrl ||
+      ''
+    ).trim();
+
+    if (!endpoint) {
+      setStatus({
+        type: 'error',
+        message: 'Email list signup is being connected right now. Check back shortly.',
+      });
+      return;
+    }
+
     setSubmitting(true);
     setStatus(null);
 
-    const payload: StoredSubscriber = {
+    const payload: SignupPayload = {
       email: cleanedEmail,
       name: name.trim(),
       city: city.trim(),
+      source: window.location.hash || '#/current',
       joinedAt: new Date().toISOString(),
     };
 
     try {
-      if (emailCapture.webhookUrl) {
-        const res = await fetch(emailCapture.webhookUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) {
-          throw new Error('Subscription endpoint returned an error.');
+      const isGoogleAppsScript = endpoint.includes('script.google.com');
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: isGoogleAppsScript
+          ? {
+              // text/plain avoids a CORS preflight OPTIONS request that Google Apps Script rejects
+              'Content-Type': 'text/plain;charset=utf-8',
+            }
+          : {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        throw new Error(`Signup request failed (${res.status}).`);
+      }
+
+      let duplicate = false;
+      try {
+        const result = (await res.json()) as { ok?: boolean; duplicate?: boolean; error?: string };
+        if (result && result.ok === false) {
+          throw new Error(result.error || 'Could not save signup.');
+        }
+        duplicate = Boolean(result?.duplicate);
+      } catch (parseErr) {
+        if (parseErr instanceof Error && parseErr.message !== 'Unexpected end of JSON input') {
+          // If the endpoint explicitly returned { ok: false }, surface that error
+          if (parseErr.message.includes('Invalid') || parseErr.message.includes('Could not save')) {
+            throw parseErr;
+          }
         }
       }
 
-      const existing = readSubscribers();
-      const alreadyExists = existing.some((s) => s.email === cleanedEmail);
-      const updated = alreadyExists ? existing : [payload, ...existing];
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      } catch {
-        // Ignore storage quota errors
-      }
-      setSubscribers(updated);
       setEmail('');
       setName('');
       setCity('');
       setStatus({
         type: 'success',
-        message: alreadyExists
-          ? `${cleanedEmail} is already locked in on the Subharmonic Sessions drop list.`
+        message: duplicate
+          ? `${cleanedEmail} is already on the Subharmonic Sessions email list.`
           : `You’re on the list (${cleanedEmail}). We’ll hit you first when the next Subharmonic Sessions flyer drops.`,
       });
     } catch {
       setStatus({
         type: 'error',
-        message: 'Could not reach the signup endpoint right now. Please try again in a moment.',
+        message: 'Could not submit right now. Please try again in a moment.',
       });
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const exportCsv = () => {
-    const header = ['email', 'name', 'city', 'joined_at'];
-    const rows = subscribers.map((s) =>
-      [s.email, s.name, s.city, s.joinedAt]
-        .map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`)
-        .join(',')
-    );
-    const csv = [header.join(','), ...rows].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'subharmonic-sessions-email-list.csv';
-    link.click();
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -227,57 +221,15 @@ export function EmailSignup() {
                   disabled={submitting}
                 >
                   <Mail size={15} aria-hidden="true" />
-                  {submitting ? 'Locking In...' : emailCapture.buttonLabel}
+                  {submitting ? 'Joining...' : emailCapture.buttonLabel}
                 </button>
                 <p className="email-form__note">{emailCapture.privacyNote}</p>
               </div>
             </form>
           </div>
-
-          {subscribers.length > 0 && (
-            <div className="collector-bar">
-              <span className="mono-label">
-                <Users size={13} style={{ verticalAlign: '-2px', marginRight: '6px' }} />
-                {subscribers.length} {subscribers.length === 1 ? 'EMAIL' : 'EMAILS'} SAVED LOCALLY ON THIS DEVICE
-              </span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <button
-                  id="toggle-saved-emails-btn"
-                  type="button"
-                  className="btn btn--ghost btn--sm"
-                  onClick={() => setShowList((v) => !v)}
-                >
-                  {showList ? 'Hide Collected List' : 'View Collected List'}
-                </button>
-                <button
-                  id="export-emails-csv-btn"
-                  type="button"
-                  className="btn btn--bone btn--sm"
-                  onClick={exportCsv}
-                >
-                  <Download size={13} aria-hidden="true" />
-                  Export CSV
-                </button>
-              </div>
-            </div>
-          )}
-
-          {showList && subscribers.length > 0 && (
-            <div className="collector-list" aria-label="Locally collected email signups">
-              {subscribers.map((sub) => (
-                <div key={sub.email} className="collector-list__item">
-                  <span>
-                    {sub.email}
-                    {sub.name ? ` — ${sub.name}` : ''}
-                    {sub.city ? ` (${sub.city})` : ''}
-                  </span>
-                  <span>{new Date(sub.joinedAt).toLocaleDateString()}</span>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     </section>
   );
 }
+
