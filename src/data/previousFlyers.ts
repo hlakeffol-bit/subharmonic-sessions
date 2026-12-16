@@ -1,6 +1,5 @@
 import flyerVol3 from '../assets/flyer-vol3.webp';
 import flyerVol2 from '../assets/flyer-vol2.webp';
-import flyerVol2Lineup from '../assets/flyer-vol2-lineup.webp';
 import flyerVol1 from '../assets/flyer-vol1.webp';
 import flyerShowcase from '../assets/flyer-showcase.webp';
 import storyLittleSounds from '../assets/story-little-sounds.webp';
@@ -56,7 +55,7 @@ export const previousFlyers: ArchivalFlyer[] = [
     id: 'vol-2-main',
     catalogCode: 'VOL. 02',
     edition: 'VOLUME 2',
-    title: 'Subharmonic Sessions Volume 2 — Set Times Flyer',
+    title: 'Subharmonic Sessions Volume 2 — Freetown Boom Boom Room',
     date: 'October 9, 2026',
     time: '8:00 PM – 2:00 AM',
     venue: 'Freetown Boom Boom Room',
@@ -66,21 +65,6 @@ export const previousFlyers: ArchivalFlyer[] = [
     category: 'main-flyer',
     image: flyerVol2,
     alt: 'Subharmonic Sessions Volume 2 notebook set times flyer for Oct 9 at Freetown Boom Boom Room',
-  },
-  {
-    id: 'vol-2-lineup',
-    catalogCode: 'VOL. 02B',
-    edition: 'VOLUME 2',
-    title: 'Subharmonic Sessions Volume 2 — Lineup Poster',
-    date: 'October 9, 2026',
-    time: '8:00 PM – 2:00 AM',
-    venue: 'Freetown Boom Boom Room',
-    address: '300 McKinley St., Lafayette, LA 70501',
-    presenters: 'Little Sounds × Duck N’ Moose Productions',
-    lineupSummary: 'Trippin Sax · Gzzrd · D.PAD · Diskade · BA$H · SoL',
-    category: 'main-flyer',
-    image: flyerVol2Lineup,
-    alt: 'Subharmonic Sessions Volume 2 lineup poster for Oct 9 at Freetown Boom Boom Room',
   },
   {
     id: 'vol-1-main',
