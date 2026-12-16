@@ -70,15 +70,6 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
                 <button
                   type="button"
                   className="footer-link-btn"
-                  onClick={() => onNavigate('photos')}
-                >
-                  Session Photos
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="footer-link-btn"
                   onClick={onJumpToEmail}
                 >
                   Email List
