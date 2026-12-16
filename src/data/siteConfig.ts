@@ -76,7 +76,7 @@ export const siteConfig = {
     description:
       'Drop your email to get early flyer drops, lineup announcements, and upcoming Subharmonic Sessions dates around Lafayette.',
     buttonLabel: 'Join the List',
-    privacyNote: 'No spam—just show announcements and flyer drops.',
+    privacyNote: 'No spam — flyer announcement and two reminders only, we promise!',
   },
 
   socialLinks: [

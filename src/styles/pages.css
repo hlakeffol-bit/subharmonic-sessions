@@ -908,8 +908,10 @@
 }
 
 .email-form__note {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--text-secondary);
   margin: 0;
 }
 
