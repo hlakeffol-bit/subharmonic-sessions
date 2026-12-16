@@ -63,7 +63,7 @@ export const teamMembers: TeamMember[] = [
     bio: 'He’s the guy that’s speeding to the hardware store to make sure the show goes on.',
     photo: teamSeton,
     photoAlt: 'Seton — Lead Technician and Mr. Fixit for Sub Harmonic Sessions',
-    objectPosition: 'center 18%',
+    objectPosition: 'center 32%',
   },
   {
     id: 'zach',
