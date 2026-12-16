@@ -1,0 +1,111 @@
+import { ArrowUpRight } from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
+import type { PageRoute } from './Navbar';
+
+interface FooterProps {
+  onNavigate: (page: PageRoute) => void;
+  onJumpToEmail: () => void;
+}
+
+export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <div className="mono-label mono-label--red">{siteConfig.tagline}</div>
+            <h3 className="display-h3" style={{ marginTop: '0.45rem' }}>
+              {siteConfig.brandName}
+            </h3>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', maxWidth: '42ch', marginTop: '0.6rem' }}>
+              {siteConfig.subtitle}
+            </p>
+            <div className="footer-logos">
+              <img
+                src={siteConfig.partnerLogos[0].src}
+                alt="Little Sounds"
+                className="footer-logo-ls"
+              />
+              <img
+                src={siteConfig.partnerLogos[1].src}
+                alt="Duck N' Moose Productions"
+                className="footer-logo-dnm"
+              />
+            </div>
+          </div>
+
+          <div>
+            <h4 className="footer-col-title">Pages</h4>
+            <ul className="footer-links">
+              <li>
+                <button
+                  type="button"
+                  className="footer-link-btn"
+                  onClick={() => onNavigate('home')}
+                >
+                  Main — Current Session IV &amp; DJs
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="footer-link-btn"
+                  onClick={() => onNavigate('artists')}
+                >
+                  Previous Artists Archive
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="footer-link-btn"
+                  onClick={() => onNavigate('flyers')}
+                >
+                  Previous Flyers Gallery
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="footer-link-btn"
+                  onClick={onJumpToEmail}
+                >
+                  Join the Email Drop List
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="footer-col-title">Connect &amp; RSVP</h4>
+            <ul className="footer-links">
+              {siteConfig.socialLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noreferrer">
+                    <span>{link.label}</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="https://maps.google.com/?q=130+N+Ambassador+Caffery+Pkwy+Scott+LA+70583"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>The Pit — Scott / Lafayette, LA</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© 2026 Subharmonic Sessions • Little Sounds × Duck N’ Moose Productions</span>
+          <span>Lafayette, Louisiana • Custom Horn-Loaded Sound</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
