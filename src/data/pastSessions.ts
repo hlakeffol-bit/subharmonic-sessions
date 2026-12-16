@@ -15,11 +15,17 @@ import thumbHollyJean from '../assets/thumb-holly-jean.webp';
 import thumbToro from '../assets/thumb-toro.webp';
 
 // Vol. 2 Notebook Artist Cards & Headshots
+import bioGzzrdV2 from '../assets/bio-v2-gzzrd.webp';
 import bioTrippinSax from '../assets/bio-v2-trippin-sax.webp';
+import bioDPad from '../assets/bio-v2-d-pad.webp';
 import bioDiskade from '../assets/bio-v2-diskade.webp';
+import bioBash from '../assets/bio-v2-bash.webp';
 import bioSolV2 from '../assets/bio-v2-sol.webp';
+import thumbGzzrdV2 from '../assets/thumb-v2-gzzrd.webp';
 import thumbTrippinSax from '../assets/thumb-trippin-sax.webp';
+import thumbDPad from '../assets/thumb-v2-d-pad.webp';
 import thumbDiskade from '../assets/thumb-diskade.webp';
+import thumbBash from '../assets/thumb-v2-bash.webp';
 import thumbSolV2 from '../assets/thumb-sol-v2.webp';
 
 // Vol. 1 B&W Artist Cards & Headshots
@@ -189,9 +195,12 @@ export const pastSessions: PastSession[] = [
         name: 'GZZRD',
         role: 'Closing Set',
         setSlot: '1:00 AM – 2:00 AM',
-        origin: 'Baton Rouge, LA',
-        genres: ['Deep Dub', '140', 'Trap'],
-        bio: 'Baton Rouge producer & DJ who closed out Subharmonic Sessions Volume 2 in the 1 AM slot at Freetown Boom Boom Room.',
+        origin: 'South Louisiana',
+        genres: ['Trap', 'Dubstep', 'Bass'],
+        bio: 'GZZRD, “The Real Bayou Boi.” Coming straight out of South Louisiana, he’s slinging heavy trap beats and bass that’ll take your breath away. A lifelong dubstep fanatic, GZZRD brings that passion to every set. With some of the hottest beats and the most insane sound design in modern music, GZZRD is a set you don’t want to miss.',
+        thumbImage: thumbGzzrdV2,
+        cardImage: bioGzzrdV2,
+        cardAlt: 'Volume 2 notebook spotlight card for Gzzrd',
       },
       {
         id: 'v2-trippin-sax',
@@ -211,17 +220,20 @@ export const pastSessions: PastSession[] = [
         role: 'Direct Support',
         setSlot: '11:00 PM – 12:00 AM',
         origin: 'Louisiana',
-        genres: ['Bass', 'Electronic'],
-        bio: 'Held down the 11 PM direct support slot right ahead of Trippin Sax for Volume 2.',
+        genres: ['Experimental Bass', 'Live Guitar & Synth', 'Psychedelic'],
+        bio: 'D.PAD is an electronic music producer specializing in experimental bass inspired by his love for jazz and psychedelic music. His genre-blending style has culminated in the D.Pad.Live project, where he performs a hybrid DJ/Ableton set with live guitar and synthesizer playing.',
+        thumbImage: thumbDPad,
+        cardImage: bioDPad,
+        cardAlt: 'Volume 2 notebook spotlight card for D.PAD',
       },
       {
         id: 'v2-diskade',
         name: 'DISKADE',
         role: 'Support',
         setSlot: '10:00 PM – 11:00 PM',
-        origin: 'Louisiana',
-        genres: ['Bass', 'Electronic'],
-        bio: 'Played the 10 PM slot at Freetown Boom Boom Room for Subharmonic Sessions Volume 2.',
+        origin: 'Shreveport, LA',
+        genres: ['Dark Bass', 'Sound Design', 'Electronic'],
+        bio: 'Diskade is an electronic music producer from Shreveport, Louisiana who blends distinct atmospheres with gritty sound design, beginning their music journey at the age of 3 with decades of classical music experience. Their work has been supported and editorialized on Audius (All Things Bass playlist) and featured on Stonx’s first “Disciples of Distortion” VA.',
         thumbImage: thumbDiskade,
         cardImage: bioDiskade,
         cardAlt: 'Volume 2 notebook spotlight card for Diskade',
@@ -232,8 +244,11 @@ export const pastSessions: PastSession[] = [
         role: 'Support',
         setSlot: '9:00 PM – 10:00 PM',
         origin: 'Louisiana',
-        genres: ['Bass', 'Electronic'],
-        bio: 'Took the 9 PM set at Freetown Boom Boom Room for Subharmonic Sessions Volume 2.',
+        genres: ['2016 Electro', 'Dance', 'Electronic'],
+        bio: '“I play the music that makes people move. Inspired by the sounds of 2016 electro, with influences from artists like Martin Garrix and Calvin Harris. Whether I’m behind the decks or in the studio, it’s all about bringing the energy and creating unforgettable moments. See y’all soon!”',
+        thumbImage: thumbBash,
+        cardImage: bioBash,
+        cardAlt: 'Volume 2 notebook spotlight card for BA$H',
       },
       {
         id: 'v2-sol',
@@ -241,8 +256,8 @@ export const pastSessions: PastSession[] = [
         role: 'Opening Set',
         setSlot: '8:00 PM – 9:00 PM',
         origin: 'Lafayette, LA',
-        genres: ['Downtempo', 'Triphop'],
-        bio: '“Sounds of Light” — bass, people, places, better days. Opened the night at 8 PM for Volume 2.',
+        genres: ['Downtempo', 'Experimental Bass', 'Trip-Hop'],
+        bio: 'SoL (Sounds of Light) is a Lafayette-based DJ bringing together downtempo, experimental bass, trip-hop, and whatever feels right in the moment. After discovering the bass scene in Denver, SoL fell in love with the movement, connection, and freedom that music can create—going hard tastefully while leaving space for self-expression.',
         thumbImage: thumbSolV2,
         cardImage: bioSolV2,
         cardAlt: 'Volume 2 notebook spotlight card for SoL',
