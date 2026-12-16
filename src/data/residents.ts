@@ -141,7 +141,7 @@ export const residentDjs: ResidentDJ[] = [
     id: 'sol',
     name: 'SOL',
     origin: 'Lafayette, LA',
-    genres: ['Downtempo', 'Experimental Bass', 'Trip-Hop'],
+    genres: ['Downtempo', 'Experimental Bass', 'Trip-Hop', 'Tribal Bass'],
     bio: 'SoL (Sounds of Light) is a Lafayette-based DJ blending downtempo, experimental bass, and trip-hop—building sets that get people moving while leaving space for self-expression and connection.',
     thumbImage: thumbSolV4,
     thumbAlt: 'Sub Harmonic Sessions resident DJ SoL',

@@ -165,7 +165,7 @@ export const currentSession = {
       name: 'SOL',
       billing: 'FEATURED',
       origin: 'Lafayette, LA',
-      genres: ['Downtempo', 'Triphop'],
+      genres: ['Downtempo', 'Triphop', 'Tribal Bass'],
       bio: '“Sounds of Light” — Lafayette selector bringing downtempo and triphop vibes back after opening Volume 2.',
       thumbImage: thumbSolV4,
       cardImage: cardSol,

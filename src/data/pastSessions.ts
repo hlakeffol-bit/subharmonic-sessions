@@ -259,7 +259,7 @@ export const pastSessions: PastSession[] = [
         role: 'Featured',
         setSlot: '8:00 PM – 9:00 PM',
         origin: 'Lafayette, LA',
-        genres: ['Downtempo', 'Experimental Bass', 'Trip-Hop'],
+        genres: ['Downtempo', 'Experimental Bass', 'Trip-Hop', 'Tribal Bass'],
         bio: 'SoL (Sounds of Light) is a Lafayette-based DJ bringing together downtempo, experimental bass, trip-hop, and whatever feels right in the moment. After discovering the bass scene in Denver, SoL fell in love with the movement, connection, and freedom that music can create—going hard tastefully while leaving space for self-expression.',
         thumbImage: thumbSolV2,
         cardImage: bioSolV2,
