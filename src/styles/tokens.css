@@ -1,25 +1,27 @@
 :root {
-  /* Palette — Anchored to Subharmonic Sessions IV crimson, obsidian & bone print stock */
-  --bg-void: hsl(0, 0%, 4%);
-  --bg-surface: hsl(24, 5%, 7.5%);
-  --bg-elevated: hsl(24, 5%, 11.5%);
-  --bg-card-hover: hsl(24, 6%, 14%);
-  --bg-bone: hsl(42, 30%, 92%);
+  /* Palette — Pure monochrome Vol. 2 / Tree Gaud printed handbill aesthetic */
+  --bg-void: hsl(0, 0%, 2.5%);
+  --bg-surface: hsl(0, 0%, 6.5%);
+  --bg-elevated: hsl(0, 0%, 10.5%);
+  --bg-card-hover: hsl(0, 0%, 13.5%);
+  --bg-bone: hsl(40, 18%, 94%);
+  --bg-slate-bar: hsl(0, 0%, 27%);
 
-  --text-primary: hsl(42, 28%, 93%);
-  --text-secondary: hsl(38, 9%, 68%);
-  --text-muted: hsl(36, 7%, 48%);
-  --text-on-bone: hsl(0, 0%, 6%);
+  --text-primary: hsl(40, 18%, 94%);
+  --text-secondary: hsl(0, 0%, 70%);
+  --text-muted: hsl(0, 0%, 48%);
+  --text-on-bone: hsl(0, 0%, 4%);
 
-  --accent-red: hsl(0, 78%, 49%);
-  --accent-red-hover: hsl(2, 85%, 56%);
-  --accent-red-soft: hsla(0, 78%, 49%, 0.14);
-  --accent-amber: hsl(42, 82%, 58%);
-  --accent-amber-soft: hsla(42, 82%, 58%, 0.14);
+  /* Stark monochrome primary accents (chalk white + raw silver) */
+  --accent-red: hsl(40, 18%, 94%);
+  --accent-red-hover: hsl(0, 0%, 100%);
+  --accent-red-soft: hsla(40, 18%, 94%, 0.12);
+  --accent-amber: hsl(0, 0%, 82%);
+  --accent-amber-soft: hsla(0, 0%, 82%, 0.12);
 
-  --border-subtle: hsla(42, 28%, 93%, 0.11);
-  --border-medium: hsla(42, 28%, 93%, 0.2);
-  --border-strong: hsla(42, 28%, 93%, 0.34);
+  --border-subtle: hsla(40, 18%, 94%, 0.14);
+  --border-medium: hsla(40, 18%, 94%, 0.28);
+  --border-strong: hsla(40, 18%, 94%, 0.65);
 
   /* Typography */
   --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -29,16 +31,16 @@
   /* Spacing & Sizing */
   --container-max: 1240px;
   --gutter: clamp(1.125rem, 3.2vw, 2.5rem);
-  --header-height: 76px;
+  --header-height: 118px;
 
-  /* Radii — Sharp brutalist print geometry */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  /* Radii — Sharp brutalist handbill geometry */
+  --radius-xs: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
 
   /* Elevation */
-  --shadow-poster: 0 24px 64px -18px rgba(0, 0, 0, 0.82), 0 2px 10px rgba(0, 0, 0, 0.5);
-  --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+  --shadow-poster: 0 24px 64px -18px rgba(0, 0, 0, 0.88), 0 2px 10px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

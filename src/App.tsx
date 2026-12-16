@@ -2,15 +2,17 @@ import { useEffect, useState } from 'react';
 import { Navbar, type PageRoute } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FlyerLightbox, type LightboxItem } from './components/FlyerLightbox';
+import { LandingPortal } from './pages/LandingPortal';
 import { HomePage } from './pages/HomePage';
 import { PreviousArtistsPage } from './pages/PreviousArtistsPage';
 import { PreviousFlyersPage } from './pages/PreviousFlyersPage';
 
 function parseHashRoute(): PageRoute {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if (hash === 'current' || hash === 'home' || hash === 'sessions') return 'home';
   if (hash === 'artists' || hash === 'previous-artists') return 'artists';
   if (hash === 'flyers' || hash === 'previous-flyers') return 'flyers';
-  return 'home';
+  return 'portal';
 }
 
 export function App() {
@@ -31,7 +33,8 @@ export function App() {
 
   useEffect(() => {
     const titles: Record<PageRoute, string> = {
-      home: 'SUBHARMONIC SESSIONS IV — Current Flyer, Lineup & Drop List',
+      portal: 'SUBHARMONIC SESSIONS',
+      home: 'SUBHARMONIC SESSIONS — Current Flyer & DJs',
       artists: 'Previous Artists — SUBHARMONIC SESSIONS',
       flyers: 'Previous Flyers — SUBHARMONIC SESSIONS',
     };
@@ -40,7 +43,13 @@ export function App() {
 
   const navigateTo = (nextPage: PageRoute) => {
     setPage(nextPage);
-    const nextHash = nextPage === 'home' ? '#/' : `#/${nextPage}`;
+    const hashMap: Record<PageRoute, string> = {
+      portal: '#/',
+      home: '#/current',
+      artists: '#/artists',
+      flyers: '#/flyers',
+    };
+    const nextHash = hashMap[nextPage];
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
@@ -61,6 +70,10 @@ export function App() {
   const openLightbox = (items: LightboxItem[], startIndex: number) => {
     setLightbox({ items, index: startIndex });
   };
+
+  if (page === 'portal') {
+    return <LandingPortal onEnter={() => navigateTo('home')} />;
+  }
 
   return (
     <>

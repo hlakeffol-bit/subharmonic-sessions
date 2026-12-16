@@ -117,6 +117,18 @@ export const previousArtists: PreviousArtist[] = [
     bio: 'Held down the 10–11 PM prime build slot at Freetown Boom Boom Room for Volume 2, pushing deep low-end pressure ahead of Subcybin and the midnight Special Guest.',
   },
   {
+    id: 'treegaud',
+    name: 'TREEGAUD',
+    editions: ['Vol. 2'],
+    role: 'Volume 2 Special Guest',
+    origin: 'South Louisiana / Gulf Coast',
+    genres: ['Deep Dubstep', '140', 'Experimental Bass'],
+    venuePlayed: 'Freetown Boom Boom Room • Lafayette, LA',
+    datePlayed: 'September 4, 2026',
+    setSlot: '12:00 AM – 1:00 AM',
+    bio: 'Headline Special Guest for Subharmonic Sessions Volume 2 inside Freetown Boom Boom Room—taking the midnight peak slot on the custom Little Sounds horn rig between Subcybin and OhNoItsDoug.',
+  },
+  {
     id: 'ohnoitsdoug',
     name: 'OHNOITSDOUG',
     editions: ['Vol. 2'],
@@ -141,6 +153,6 @@ export const archiveSessionNotes = [
     edition: 'Vol. 2',
     date: 'September 4, 2026',
     venue: 'Freetown Boom Boom Room • 300 McKinley St, Lafayette',
-    presenters: 'Little Sounds × Duck N’ Moose Productions × Farrington Enterprises (incl. 8–9 PM Open Decks & 12–1 AM Special Guest)',
+    presenters: 'Little Sounds × Duck N’ Moose Productions × Farrington Enterprises (feat. Tree Gaud as 12–1 AM Special Guest & 8–9 PM Open Decks)',
   },
 ];

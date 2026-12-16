@@ -20,8 +20,7 @@ body {
   min-height: 100vh;
   background-color: var(--bg-void);
   background-image:
-    radial-gradient(ellipse 75% 42% at 50% 0%, hsla(0, 68%, 24%, 0.16), transparent 65%),
-    radial-gradient(ellipse 60% 35% at 88% 22%, hsla(32, 65%, 24%, 0.08), transparent 60%);
+    radial-gradient(ellipse 75% 45% at 50% 0%, hsla(0, 0%, 100%, 0.045), transparent 65%);
   color: var(--text-primary);
   overflow-x: hidden;
   position: relative;
@@ -159,25 +158,28 @@ button {
 }
 
 .btn--primary {
-  background-color: var(--accent-red);
-  color: var(--text-primary);
-  border-color: var(--accent-red);
-}
-
-.btn--primary:hover {
-  background-color: var(--accent-red-hover);
-  border-color: var(--accent-red-hover);
-  transform: translateY(-1px);
-}
-
-.btn--bone {
   background-color: var(--bg-bone);
   color: var(--text-on-bone);
   border-color: var(--bg-bone);
 }
 
-.btn--bone:hover {
+.btn--primary:hover {
   background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--text-on-bone);
+  transform: translateY(-1px);
+}
+
+.btn--bone {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn--bone:hover {
+  background-color: var(--bg-bone);
+  color: var(--text-on-bone);
+  border-color: var(--bg-bone);
   transform: translateY(-1px);
 }
 
@@ -188,55 +190,63 @@ button {
 }
 
 .btn--ghost:hover {
-  background-color: hsla(42, 28%, 93%, 0.06);
+  background-color: hsla(40, 18%, 94%, 0.08);
   border-color: var(--border-strong);
   transform: translateY(-1px);
 }
 
 .btn--sm {
-  padding: 0.58rem 0.95rem;
+  padding: 0.55rem 0.92rem;
   font-size: 0.71rem;
 }
 
-/* Header / Navbar */
+/* Header / Navbar — Centered Subharmonic Sessions Wordmark Over the Top */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  height: var(--header-height);
-  background-color: hsla(0, 0%, 4%, 0.96);
+  min-height: var(--header-height);
+  background-color: hsla(0, 0%, 3%, 0.97);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-medium);
 }
 
-.site-header__inner {
-  height: 100%;
+.site-header__centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding-block: 0.8rem 0.75rem;
+}
+
+.site-header__brand-row {
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  justify-content: center;
+  position: relative;
 }
 
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: center;
   background: none;
   border: 0;
   padding: 0;
-  text-align: left;
 }
 
 .brand-mark__logo {
-  height: 44px;
+  height: 48px;
   width: auto;
   display: block;
   transition: opacity var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
 }
 
 .brand-mark:hover .brand-mark__logo {
-  opacity: 0.92;
+  opacity: 0.9;
   transform: translateY(-1px);
 }
 
@@ -250,18 +260,20 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
 .nav-link {
   background: none;
   border: 1px solid transparent;
-  padding: 0.5rem 0.9rem;
+  padding: 0.46rem 0.88rem;
   border-radius: var(--radius-xs);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--text-secondary);
   transition: color var(--t-fast) ease, background-color var(--t-fast) ease, border-color var(--t-fast) ease;
@@ -269,27 +281,30 @@ button {
 
 .nav-link:hover {
   color: var(--text-primary);
-  background-color: hsla(42, 28%, 93%, 0.05);
-}
-
-.nav-link--active {
-  color: var(--text-primary);
-  background-color: var(--bg-elevated);
   border-color: var(--border-medium);
 }
 
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+.nav-link--active {
+  color: var(--text-on-bone);
+  background-color: var(--bg-bone);
+  border-color: var(--bg-bone);
+  font-weight: 600;
+}
+
+.nav-link--active:hover {
+  color: var(--text-on-bone);
+  background-color: #ffffff;
+  border-color: #ffffff;
 }
 
 .mobile-menu-btn {
   display: none;
+  position: absolute;
+  right: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-medium);
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-xs);
@@ -298,10 +313,10 @@ button {
 .mobile-drawer {
   display: none;
   position: fixed;
-  top: var(--header-height);
+  top: 72px;
   left: 0;
   right: 0;
-  background: hsl(0, 0%, 5%);
+  background: hsl(0, 0%, 4%);
   border-bottom: 1px solid var(--border-medium);
   padding: 1.25rem var(--gutter) 1.5rem;
   z-index: 39;
@@ -353,7 +368,7 @@ button {
   line-height: 1.6;
 }
 
-/* Tags & Chips */
+/* Tags & Chips — Crisp Monochrome */
 .tag {
   display: inline-flex;
   align-items: center;
@@ -370,15 +385,16 @@ button {
 }
 
 .tag--red {
-  border-color: hsla(0, 78%, 49%, 0.45);
-  background: var(--accent-red-soft);
-  color: #ffb8b8;
+  border-color: var(--bg-bone);
+  background: var(--bg-bone);
+  color: var(--text-on-bone);
+  font-weight: 600;
 }
 
 .tag--amber {
-  border-color: hsla(42, 82%, 58%, 0.42);
-  background: var(--accent-amber-soft);
-  color: #f6d580;
+  border-color: var(--border-strong);
+  background: hsla(40, 18%, 94%, 0.1);
+  color: var(--text-primary);
 }
 
 /* Filter Bar */

@@ -54,7 +54,7 @@ export const previousFlyers: ArchivalFlyer[] = [
     venue: 'Freetown Boom Boom Room',
     address: '300 McKinley St., Lafayette, LA 70501',
     presenters: 'Little Sounds × Duck N’ Moose Productions × Farrington Enterprises',
-    lineupSummary: 'Open Decks (8–9) · Chilly Nelson · MC1R · Subcybin · Special Guest · OhNoItsDoug',
+    lineupSummary: 'Open Decks (8–9) · Chilly Nelson · MC1R · Subcybin · Tree Gaud (Special Guest) · OhNoItsDoug',
     category: 'main-flyer',
     image: flyerVol2,
     alt: 'Subharmonic Sessions Volume 2 printed handbill flyer for Friday Sept 4, 2026 at Freetown Boom Boom Room in Lafayette, LA',

@@ -58,8 +58,8 @@ export function WaveVisualizer() {
         }
         ctx.stroke();
 
-        // Primary crimson subharmonic standing wave
-        ctx.strokeStyle = 'rgba(222, 28, 28, 0.9)';
+        // Primary crisp white subharmonic standing wave (Vol. 2 handbill style)
+        ctx.strokeStyle = 'rgba(242, 240, 234, 0.92)';
         ctx.lineWidth = 1.65 * dpr;
         ctx.beginPath();
         for (let x = 0; x <= w; x += 2 * dpr) {
