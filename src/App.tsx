@@ -5,9 +5,15 @@ import { FlyerLightbox, type LightboxItem } from './components/FlyerLightbox';
 import { LandingPortal } from './pages/LandingPortal';
 import { HomePage } from './pages/HomePage';
 import { PastSessionsPage } from './pages/PastSessionsPage';
+import { PhotosPage } from './pages/PhotosPage';
 import { pastSessions, type PastSessionId } from './data/pastSessions';
+import { photoGalleries, type PhotoGalleryId } from './data/photoGalleries';
 
-function parseHashState(): { page: PageRoute; pastId: PastSessionId } {
+function parseHashState(): {
+  page: PageRoute;
+  pastId: PastSessionId;
+  photoGalleryId: PhotoGalleryId;
+} {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
 
   if (
@@ -17,14 +23,27 @@ function parseHashState(): { page: PageRoute; pastId: PastSessionId } {
     hash === 'current-djs' ||
     hash === 'email-signup'
   ) {
-    return { page: 'home', pastId: 'vol-3' };
+    return { page: 'home', pastId: 'vol-3', photoGalleryId: 'vol-2' };
+  }
+
+  if (hash === 'photos' || hash === 'gallery' || hash === 'photos/vol-2') {
+    return { page: 'photos', pastId: 'vol-3', photoGalleryId: 'vol-2' };
+  }
+  if (hash === 'photos/vol-1') {
+    return { page: 'photos', pastId: 'vol-3', photoGalleryId: 'vol-1' };
+  }
+  if (hash === 'photos/vol-3') {
+    return { page: 'photos', pastId: 'vol-3', photoGalleryId: 'vol-3' };
+  }
+  if (hash === 'photos/other-nights') {
+    return { page: 'photos', pastId: 'vol-3', photoGalleryId: 'other-nights' };
   }
 
   if (hash === 'past/vol-1' || hash === 'vol-1') {
-    return { page: 'past', pastId: 'vol-1' };
+    return { page: 'past', pastId: 'vol-1', photoGalleryId: 'vol-2' };
   }
   if (hash === 'past/vol-2' || hash === 'vol-2') {
-    return { page: 'past', pastId: 'vol-2' };
+    return { page: 'past', pastId: 'vol-2', photoGalleryId: 'vol-2' };
   }
   if (
     hash === 'past' ||
@@ -35,16 +54,19 @@ function parseHashState(): { page: PageRoute; pastId: PastSessionId } {
     hash === 'flyers' ||
     hash === 'previous-flyers'
   ) {
-    return { page: 'past', pastId: 'vol-3' };
+    return { page: 'past', pastId: 'vol-3', photoGalleryId: 'vol-2' };
   }
 
-  return { page: 'portal', pastId: 'vol-3' };
+  return { page: 'portal', pastId: 'vol-3', photoGalleryId: 'vol-2' };
 }
 
 export function App() {
   const initial = parseHashState();
   const [page, setPage] = useState<PageRoute>(initial.page);
   const [activePastSession, setActivePastSession] = useState<PastSessionId>(initial.pastId);
+  const [activePhotoGallery, setActivePhotoGallery] = useState<PhotoGalleryId>(
+    initial.photoGalleryId
+  );
   const [lightbox, setLightbox] = useState<{
     items: LightboxItem[];
     index: number;
@@ -56,6 +78,8 @@ export function App() {
       setPage(next.page);
       if (next.page === 'past') {
         setActivePastSession(next.pastId);
+      } else if (next.page === 'photos') {
+        setActivePhotoGallery(next.photoGalleryId);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -68,11 +92,14 @@ export function App() {
       document.title = 'SUBHARMONIC SESSIONS';
     } else if (page === 'home') {
       document.title = 'SUBHARMONIC SESSIONS IV — Current Flyer & Lineup';
+    } else if (page === 'photos') {
+      const currentGallery = photoGalleries.find((g) => g.id === activePhotoGallery);
+      document.title = `${currentGallery?.tabLabel ?? 'Photos'} — SUBHARMONIC SESSIONS`;
     } else {
       const currentPast = pastSessions.find((s) => s.id === activePastSession);
       document.title = `${currentPast?.title ?? 'Past Sessions'} — SUBHARMONIC SESSIONS`;
     }
-  }, [page, activePastSession]);
+  }, [page, activePastSession, activePhotoGallery]);
 
   const navigateTo = (nextPage: PageRoute) => {
     setPage(nextPage);
@@ -81,7 +108,9 @@ export function App() {
         ? '#/'
         : nextPage === 'home'
           ? '#/current'
-          : `#/past/${activePastSession}`;
+          : nextPage === 'photos'
+            ? `#/photos/${activePhotoGallery}`
+            : `#/past/${activePastSession}`;
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
@@ -101,6 +130,14 @@ export function App() {
   const selectPastSession = (sessionId: PastSessionId) => {
     setActivePastSession(sessionId);
     const nextHash = `#/past/${sessionId}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
+  };
+
+  const selectPhotoGallery = (galleryId: PhotoGalleryId) => {
+    setActivePhotoGallery(galleryId);
+    const nextHash = `#/photos/${galleryId}`;
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
@@ -153,6 +190,15 @@ export function App() {
           activeSessionId={activePastSession}
           onSelectSession={selectPastSession}
           onNavigate={navigateTo}
+          onOpenLightbox={openLightbox}
+        />
+      )}
+
+      {page === 'photos' && (
+        <PhotosPage
+          activeGalleryId={activePhotoGallery}
+          onSelectGallery={selectPhotoGallery}
+          onOpenPastSession={openPastSession}
           onOpenLightbox={openLightbox}
         />
       )}
