@@ -9,6 +9,17 @@ import bioDiskade from '../assets/bio-v2-diskade.webp';
 import bioSolV2 from '../assets/bio-v2-sol.webp';
 import cardGzzrd from '../assets/card-v4-gzzrd.webp';
 
+import thumbSouljunk from '../assets/thumb-souljunk.webp';
+import thumbHollyJean from '../assets/thumb-holly-jean.webp';
+import thumbToro from '../assets/thumb-toro.webp';
+import thumbSubcybin from '../assets/thumb-subcybin.webp';
+import thumbChillyNelson from '../assets/thumb-chilly-nelson.webp';
+import thumbMc1r from '../assets/thumb-mc1r.webp';
+import thumbTrippinSax from '../assets/thumb-trippin-sax.webp';
+import thumbDiskade from '../assets/thumb-diskade.webp';
+import thumbSolV2 from '../assets/thumb-sol-v2.webp';
+import thumbGzzrd from '../assets/thumb-gzzrd.webp';
+
 export type SessionVolume = 'Vol. 1' | 'Vol. 2' | 'Vol. 3' | 'Vol. 4';
 
 export interface PreviousArtist {
@@ -22,6 +33,7 @@ export interface PreviousArtist {
   datePlayed: string;
   setSlot?: string;
   bio: string;
+  thumbImage?: string;
   bioCardImage?: string;
   bioCardAlt?: string;
   links?: {
@@ -42,6 +54,7 @@ export const previousArtists: PreviousArtist[] = [
     venuePlayed: 'Tsunami • Lafayette, LA',
     datePlayed: 'November 27, 2026',
     bio: 'Nate Frazier, a Drum and Bass DJ and producer based in Nashville, Tennessee, has been holding down his craft for over a decade. Since releasing his own music in 2023, he has co-headlined The First Strike Tour, had tracks featured during NBA, NHL, and NFL games, and performed at festivals across the US.',
+    thumbImage: thumbSouljunk,
     bioCardImage: bioSouljunk,
     bioCardAlt: 'Subharmonic Sessions Volume 3 artist bio card for Souljunk',
     links: [{ label: 'SoundCloud', href: 'https://soundcloud.com/search?q=souljunk%20dnb' }],
@@ -57,6 +70,7 @@ export const previousArtists: PreviousArtist[] = [
     datePlayed: 'Sept 4, Nov 27 & Dec 18, 2026',
     setSlot: '11:00 PM – 12:00 AM (Vol. 1)',
     bio: 'Emerging in 2019 from Lafayette, Louisiana, SUBCYBIN blends deep dubstep, 140, drum & bass, experimental bass, and UKG into a genre-defying sound. Founded by Dylan Fryoux around one message: “Expand consciousness through sound.”',
+    thumbImage: thumbSubcybin,
     bioCardImage: bioSubcybin,
     bioCardAlt: 'Subharmonic Sessions artist bio card for Subcybin',
     links: [
@@ -74,6 +88,7 @@ export const previousArtists: PreviousArtist[] = [
     venuePlayed: 'Tsunami • Lafayette, LA',
     datePlayed: 'November 27, 2026',
     bio: 'Holly Jean is a house, techno, and electro-based DJ focused on bringing good vibes and high energy to the dance floor—music that makes you want to move and inspires you to let loose.',
+    thumbImage: thumbHollyJean,
     bioCardImage: bioHollyJean,
     bioCardAlt: 'Subharmonic Sessions Volume 3 artist bio card for Holly Jean',
   },
@@ -87,6 +102,7 @@ export const previousArtists: PreviousArtist[] = [
     venuePlayed: 'Tsunami • Lafayette, LA',
     datePlayed: 'November 27, 2026',
     bio: 'Deep bass, uncontrollable groove, and a beat that won’t stop. Born on the beaches of Honduras, Toro brings a distinct style blending influences from hip hop, house, and dubstep.',
+    thumbImage: thumbToro,
     bioCardImage: bioToro,
     bioCardAlt: 'Subharmonic Sessions Volume 3 artist bio card for Toro',
   },
@@ -114,6 +130,7 @@ export const previousArtists: PreviousArtist[] = [
     datePlayed: 'October 9, 2026',
     setSlot: '12:00 AM – 1:00 AM',
     bio: 'Headlined Subharmonic Sessions Volume 2 at Freetown Boom Boom Room in the midnight slot.',
+    thumbImage: thumbTrippinSax,
     bioCardImage: bioTrippinSax,
     bioCardAlt: 'Subharmonic Sessions Volume 2 spotlight card for Trippin Sax',
   },
@@ -128,6 +145,7 @@ export const previousArtists: PreviousArtist[] = [
     datePlayed: 'Sept 4, Oct 9 & Dec 18, 2026',
     setSlot: '1:00 AM – 2:00 AM (Vol. 1 & Vol. 2)',
     bio: 'Baton Rouge producer & DJ bringing Deep Dub, 140, and Trap. Closed out both Volume 1 and Volume 2 at Freetown Boom Boom Room before returning b2b with Subcybin for Session IV.',
+    thumbImage: thumbGzzrd,
     bioCardImage: cardGzzrd,
     bioCardAlt: 'Subharmonic Sessions artist card for Gzzrd',
   },
@@ -154,6 +172,7 @@ export const previousArtists: PreviousArtist[] = [
     datePlayed: 'October 9, 2026',
     setSlot: '10:00 PM – 11:00 PM',
     bio: 'Held down the 10 PM slot at Freetown Boom Boom Room for Subharmonic Sessions Volume 2.',
+    thumbImage: thumbDiskade,
     bioCardImage: bioDiskade,
     bioCardAlt: 'Subharmonic Sessions Volume 2 spotlight card for Diskade',
   },
@@ -180,6 +199,7 @@ export const previousArtists: PreviousArtist[] = [
     datePlayed: 'Oct 9 & Dec 18, 2026',
     setSlot: '8:00 PM – 9:00 PM (Vol. 2)',
     bio: '“Sounds of Light” — music, community, healing, and self-expression. Opened Volume 2 at Freetown Boom Boom Room and returns for Session IV at The Pit.',
+    thumbImage: thumbSolV2,
     bioCardImage: bioSolV2,
     bioCardAlt: 'Subharmonic Sessions Volume 2 spotlight card for SoL',
   },
@@ -208,6 +228,7 @@ export const previousArtists: PreviousArtist[] = [
     datePlayed: 'September 4, 2026',
     setSlot: '9:00 PM – 10:00 PM',
     bio: 'Since 2011, Chilly Nelson has built a reputation as a dedicated selector across the Gulf Coast spanning underground house, classic disco, and raw techno—and co-curates the monthly showcase My House Is Your House.',
+    thumbImage: thumbChillyNelson,
     bioCardImage: bioChillyNelson,
     bioCardAlt: 'Subharmonic Sessions Volume 1 artist bio card for Chilly Nelson',
   },
@@ -222,6 +243,7 @@ export const previousArtists: PreviousArtist[] = [
     datePlayed: 'September 4, 2026',
     setSlot: '10:00 PM – 11:00 PM',
     bio: 'Coming from a classical background performing cello and piano in orchestras and concert halls, MC1R blends classical instrumentation with bass music across House, DnB, 140, Downtempo, and Techno.',
+    thumbImage: thumbMc1r,
     bioCardImage: bioMc1r,
     bioCardAlt: 'Subharmonic Sessions Volume 1 artist bio card for MC1R',
   },

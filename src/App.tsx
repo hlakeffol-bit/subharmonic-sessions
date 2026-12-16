@@ -9,7 +9,15 @@ import { PreviousFlyersPage } from './pages/PreviousFlyersPage';
 
 function parseHashRoute(): PageRoute {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  if (hash === 'current' || hash === 'home' || hash === 'sessions') return 'home';
+  if (
+    hash === 'current' ||
+    hash === 'home' ||
+    hash === 'sessions' ||
+    hash === 'current-djs' ||
+    hash === 'email-signup'
+  ) {
+    return 'home';
+  }
   if (hash === 'artists' || hash === 'previous-artists') return 'artists';
   if (hash === 'flyers' || hash === 'previous-flyers') return 'flyers';
   return 'portal';

@@ -53,6 +53,13 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
     return () => window.clearInterval(id);
   }, []);
 
+  const scrollToCurrentDjs = () => {
+    const el = document.getElementById('current-djs');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const openCurrentFlyer = () => {
     onOpenLightbox(
       [
@@ -92,7 +99,6 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
     );
   };
 
-  // Show Vol. 3, Vol. 2 (notebook), and Vol. 1 (clean digital) thumbnails on teaser
   const teaserFlyers = previousFlyers.filter((f) =>
     ['vol-3-main', 'vol-2-main', 'vol-1-main'].includes(f.id)
   );
@@ -118,7 +124,10 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
                 alt="Subharmonic Sessions"
                 className="hero__logo-img"
               />
-              <span className="hero__edition-badge" aria-label={`Session ${currentSession.editionNumber}`}>
+              <span
+                className="hero__edition-badge"
+                aria-label={`Session ${currentSession.editionNumber}`}
+              >
                 {currentSession.editionNumber}
               </span>
             </h1>
@@ -212,13 +221,21 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
                 <Mail size={15} aria-hidden="true" />
                 Join Email List
               </button>
-              <a href="#current-djs" className="btn btn--ghost">
+              <button
+                id="hero-current-djs-btn"
+                type="button"
+                className="btn btn--ghost"
+                onClick={scrollToCurrentDjs}
+              >
                 All Current DJs ({currentSession.djs.length})
-              </a>
+              </button>
             </div>
 
             {/* Partner Logos */}
-            <div className="hero__presenters" aria-label="Presented by Little Sounds and Duck N' Moose Productions">
+            <div
+              className="hero__presenters"
+              aria-label="Presented by Little Sounds and Duck N' Moose Productions"
+            >
               <span className="mono-label">Presented By</span>
               <img
                 src={siteConfig.partnerLogos[0].src}
@@ -307,6 +324,99 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
           <div className="current-djs-grid">
             {currentSession.djs.map((dj, index) => {
               const isHeadliner = dj.billing === 'HEADLINER';
+
+              // Special Dual-Profile B2B Card (GZZRD × SUBCYBIN — photos & bios for both)
+              if (dj.b2bArtists && dj.b2bArtists.length > 0) {
+                const b2bLightboxItems: LightboxItem[] = dj.b2bArtists.map((p) => ({
+                  id: `${p.id}-b2b-card`,
+                  src: p.cardImage,
+                  alt: p.cardAlt,
+                  title: `${p.name} — Session IV (B2B)`,
+                  edition: 'SUBHARMONIC SESSIONS IV',
+                  lineup: p.genres.join(' · '),
+                  notes: p.bio,
+                }));
+
+                return (
+                  <article
+                    key={dj.id}
+                    id={`current-dj-${dj.id}`}
+                    className="dj-card dj-card--b2b"
+                  >
+                    <div className="dj-card__top">
+                      <span className="tag tag--amber">
+                        0{index + 1} // {dj.billing}
+                      </span>
+                      <span className="dj-card__origin">{dj.origin}</span>
+                    </div>
+
+                    <h3 className="dj-card__name">{dj.name}</h3>
+
+                    <div className="b2b-grid">
+                      {dj.b2bArtists.map((person, pIdx) => (
+                        <div key={person.id} className="b2b-person">
+                          <button
+                            type="button"
+                            className="b2b-person__media"
+                            onClick={() => onOpenLightbox(b2bLightboxItems, pIdx)}
+                            aria-label={`Inspect official card for ${person.name}`}
+                          >
+                            <img src={person.thumbImage} alt={person.cardAlt} />
+                            <span className="alumni-card__media-badge">
+                              <Maximize2 size={10} style={{ marginRight: '4px', verticalAlign: '-1px' }} />
+                              Full Card
+                            </span>
+                          </button>
+
+                          <div className="b2b-person__body">
+                            <div className="dj-card__top">
+                              <h4 className="display-h3" style={{ textTransform: 'uppercase' }}>
+                                {person.name}
+                              </h4>
+                              <span className="dj-card__origin">{person.origin}</span>
+                            </div>
+
+                            <p className="dj-card__bio" style={{ fontSize: '0.9rem' }}>
+                              {person.bio}
+                            </p>
+
+                            <div className="dj-card__tags">
+                              {person.genres.map((g) => (
+                                <span key={g} className="tag">
+                                  {g}
+                                </span>
+                              ))}
+                            </div>
+
+                            <div className="dj-card__links" style={{ marginTop: 'auto', paddingTop: '0.35rem' }}>
+                              {person.links?.map((link) => (
+                                <a
+                                  key={link.href}
+                                  href={link.href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="btn btn--ghost btn--sm"
+                                >
+                                  {link.label}
+                                  <ArrowUpRight size={13} aria-hidden="true" />
+                                </a>
+                              ))}
+                              <button
+                                type="button"
+                                className="btn btn--ghost btn--sm"
+                                onClick={() => onOpenLightbox(b2bLightboxItems, pIdx)}
+                              >
+                                Full Card
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </article>
+                );
+              }
+
               const hasCard = Boolean(dj.cardImage);
               return (
                 <article
@@ -336,17 +446,17 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
                       }
                       aria-label={`Inspect Session IV artist card for ${dj.name}`}
                     >
-                      <img src={dj.cardImage} alt={dj.cardAlt ?? dj.name} />
+                      <img src={dj.thumbImage ?? dj.cardImage} alt={dj.cardAlt ?? dj.name} />
                       <span className="alumni-card__media-badge">
                         <Maximize2 size={10} style={{ marginRight: '4px', verticalAlign: '-1px' }} />
-                        Card
+                        Full Card
                       </span>
                     </button>
                   )}
 
                   <div className="dj-card__content">
                     <div className="dj-card__top">
-                      <span className={`tag ${isHeadliner ? 'tag--red' : dj.billing === 'B2B' ? 'tag--amber' : ''}`}>
+                      <span className={`tag ${isHeadliner ? 'tag--red' : ''}`}>
                         0{index + 1} // {dj.billing}
                       </span>
                       <span className="dj-card__origin">{dj.origin}</span>
@@ -442,79 +552,6 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ABOUT LITTLE SOUNDS & DUCK N' MOOSE (NATURAL COPY) */}
-      <section className="section section--tight">
-        <div className="container rig-grid">
-          <div className="rig-copy">
-            <span className="mono-label mono-label--red">{siteConfig.originStory.subheading}</span>
-            <h2 className="display-h2">{siteConfig.originStory.heading}</h2>
-            <p>{siteConfig.originStory.excerpt}</p>
-            <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)' }}>
-              {siteConfig.originStory.storyNote}
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.35rem' }}>
-              <button
-                id="read-origin-card-btn"
-                type="button"
-                className="btn btn--ghost btn--sm"
-                onClick={() =>
-                  onOpenLightbox(
-                    [
-                      {
-                        id: 'origin-story-card',
-                        src: siteConfig.originStory.storyImage,
-                        alt: 'One Year of Little Sounds story graphic',
-                        title: 'One Year of Little Sounds',
-                        edition: 'LITTLE SOUNDS',
-                        presenters: 'Holden Lake • Lafayette, LA',
-                      },
-                      {
-                        id: 'about-little-sounds-card',
-                        src: siteConfig.originStory.aboutImage,
-                        alt: 'About Little Sounds graphic',
-                        title: 'About Little Sounds',
-                        edition: 'LITTLE SOUNDS',
-                        presenters: '@_littlesounds',
-                      },
-                    ],
-                    0
-                  )
-                }
-              >
-                <Maximize2 size={13} aria-hidden="true" />
-                Read the Little Sounds Story
-              </button>
-            </div>
-          </div>
-
-          <div className="rig-photos">
-            {siteConfig.rigPhotos.map((photo, idx) => (
-              <button
-                key={photo.id}
-                type="button"
-                className="rig-photo-card"
-                onClick={() =>
-                  onOpenLightbox(
-                    siteConfig.rigPhotos.map((p) => ({
-                      id: p.id,
-                      src: p.src,
-                      alt: p.alt,
-                      title: 'Subharmonic Sessions',
-                      edition: 'LAFAYETTE, LA',
-                      notes: p.caption,
-                    })),
-                    idx
-                  )
-                }
-              >
-                <img src={photo.src} alt={photo.alt} />
-                <span className="rig-photo-card__cap">{photo.caption}</span>
-              </button>
-            ))}
           </div>
         </div>
       </section>

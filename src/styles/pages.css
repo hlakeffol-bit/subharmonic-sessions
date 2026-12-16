@@ -616,6 +616,56 @@
   gap: 0.55rem;
 }
 
+.dj-card--b2b {
+  grid-column: 1 / -1;
+  padding: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+
+.b2b-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 0.35rem;
+}
+
+.b2b-person {
+  background: var(--bg-void);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.b2b-person__media {
+  border: 0;
+  padding: 0;
+  background: #040404;
+  border-right: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.b2b-person__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 340ms var(--ease-out);
+}
+
+.b2b-person__media:hover img {
+  transform: scale(1.04);
+}
+
+.b2b-person__body {
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
 /* Session IV Giveaway Callout */
 .giveaway-banner {
   margin-top: 1.5rem;
@@ -1330,7 +1380,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .alumni-grid {
+  .alumni-grid,
+  .b2b-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1371,12 +1422,14 @@
   }
 
   .alumni-card--with-card,
-  .dj-card--with-media {
+  .dj-card--with-media,
+  .b2b-person {
     grid-template-columns: 1fr;
   }
 
   .alumni-card__media,
-  .dj-card__media {
+  .dj-card__media,
+  .b2b-person__media {
     border-right: 0;
     border-bottom: 1px solid var(--border-subtle);
     max-height: 290px;

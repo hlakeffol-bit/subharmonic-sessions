@@ -4,6 +4,25 @@ import cardGzzrd from '../assets/card-v4-gzzrd.webp';
 import cardSol from '../assets/card-v4-sol.webp';
 import cardAnimalDrums from '../assets/card-v4-animal-drums.webp';
 import bioSubcybin from '../assets/bio-subcybin.webp';
+import thumbGzzrd from '../assets/thumb-gzzrd.webp';
+import thumbSolV4 from '../assets/thumb-sol-v4.webp';
+import thumbAnimalDrums from '../assets/thumb-animal-drums.webp';
+import thumbSubcybin from '../assets/thumb-subcybin.webp';
+
+export interface B2BArtistProfile {
+  id: string;
+  name: string;
+  origin: string;
+  genres: string[];
+  bio: string;
+  thumbImage: string;
+  cardImage: string;
+  cardAlt: string;
+  links?: {
+    label: string;
+    href: string;
+  }[];
+}
 
 export interface CurrentDJ {
   id: string;
@@ -12,8 +31,10 @@ export interface CurrentDJ {
   origin: string;
   genres: string[];
   bio: string;
+  thumbImage?: string;
   cardImage?: string;
   cardAlt?: string;
+  b2bArtists?: B2BArtistProfile[];
   links?: {
     label: string;
     href: string;
@@ -88,6 +109,7 @@ export const currentSession = {
       origin: '???',
       genres: ['Dubstep'],
       bio: 'Weapon choice: Dubstep. Origin: ??? — pulling up to The Pit for Subharmonic Sessions IV.',
+      thumbImage: thumbAnimalDrums,
       cardImage: cardAnimalDrums,
       cardAlt: 'Subharmonic Sessions IV artist card for Animal Drums by @magii.png',
     },
@@ -97,12 +119,32 @@ export const currentSession = {
       billing: 'B2B',
       origin: 'Baton Rouge & Lafayette, LA',
       genres: ['Deep Dub', '140', 'Trap', 'DnB', 'Experimental Bass', 'UKG'],
-      bio: 'Baton Rouge’s GZZRD (Deep Dub, 140, Trap) going back-to-back with Lafayette’s own SUBCYBIN (Dylan Fryoux — deep dubstep, 140, DnB, experimental bass, and UKG). Both are Subharmonic Sessions alumni returning for Session IV.',
-      cardImage: cardGzzrd,
-      cardAlt: 'Subharmonic Sessions IV artist card for Gzzrd by @magii.png',
-      links: [
-        { label: 'Subcybin SoundCloud', href: 'https://soundcloud.com/subcybin_bass' },
-        { label: 'Subcybin EPK', href: 'https://epkbuilder.com/site/subcybin' },
+      bio: 'Back-to-back set from Baton Rouge’s Gzzrd and Lafayette’s Subcybin.',
+      b2bArtists: [
+        {
+          id: 'gzzrd',
+          name: 'GZZRD',
+          origin: 'Baton Rouge, LA',
+          genres: ['Deep Dub', '140', 'Trap'],
+          bio: 'Baton Rouge producer and DJ bringing Deep Dub, 140, and Trap. Returning to Subharmonic Sessions after closing out both Volume 1 and Volume 2 at Freetown Boom Boom Room.',
+          thumbImage: thumbGzzrd,
+          cardImage: cardGzzrd,
+          cardAlt: 'Subharmonic Sessions IV artist card for Gzzrd by @magii.png',
+        },
+        {
+          id: 'subcybin',
+          name: 'SUBCYBIN',
+          origin: 'Lafayette, LA',
+          genres: ['Deep Dubstep', '140', 'DnB', 'Experimental Bass', 'UKG'],
+          bio: 'Emerging in 2019 from Lafayette, Louisiana, SUBCYBIN (Dylan Fryoux) blends deep dubstep, 140, drum & bass, experimental bass, and UKG around one message: “Expand consciousness through sound.”',
+          thumbImage: thumbSubcybin,
+          cardImage: bioSubcybin,
+          cardAlt: 'Subharmonic Sessions artist bio card for Subcybin',
+          links: [
+            { label: 'SoundCloud', href: 'https://soundcloud.com/subcybin_bass' },
+            { label: 'EPK', href: 'https://epkbuilder.com/site/subcybin' },
+          ],
+        },
       ],
     },
     {
@@ -112,6 +154,7 @@ export const currentSession = {
       origin: 'Lafayette, LA',
       genres: ['Downtempo', 'Triphop'],
       bio: '“Sounds of Light” — Lafayette selector bringing downtempo and triphop vibes back after opening Volume 2.',
+      thumbImage: thumbSolV4,
       cardImage: cardSol,
       cardAlt: 'Subharmonic Sessions IV artist card for SoL by @magii.png',
     },
@@ -124,5 +167,4 @@ export const currentSession = {
       bio: 'Rounding out the Subharmonic Sessions IV lineup at The Pit.',
     },
   ] as CurrentDJ[],
-  subcybinBioCard: bioSubcybin,
 };

@@ -179,10 +179,13 @@ export function PreviousArtistsPage({
                       onClick={() => openArtistBioCard(artist.id)}
                       aria-label={`Inspect official card for ${artist.name}`}
                     >
-                      <img src={artist.bioCardImage} alt={artist.bioCardAlt ?? artist.name} />
+                      <img
+                        src={artist.thumbImage ?? artist.bioCardImage}
+                        alt={artist.bioCardAlt ?? artist.name}
+                      />
                       <span className="alumni-card__media-badge">
                         <Maximize2 size={10} style={{ marginRight: '4px', verticalAlign: '-1px' }} />
-                        Card
+                        Full Card
                       </span>
                     </button>
                   )}
