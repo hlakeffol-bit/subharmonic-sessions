@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Menu, X, Mail } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 
-export type PageRoute = 'portal' | 'home' | 'residents' | 'past' | 'about';
+export type PageRoute = 'portal' | 'home' | 'residents' | 'past' | 'about' | 'team';
 
 interface NavbarProps {
   currentPage: PageRoute;
@@ -15,6 +15,7 @@ const navItems: { id: Exclude<PageRoute, 'portal'>; label: string }[] = [
   { id: 'residents', label: 'Residents' },
   { id: 'past', label: 'Past Sessions' },
   { id: 'about', label: 'About' },
+  { id: 'team', label: 'Team' },
 ];
 
 export function Navbar({ currentPage, onNavigate, onJumpToEmail }: NavbarProps) {

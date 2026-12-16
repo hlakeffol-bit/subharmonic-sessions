@@ -7,6 +7,7 @@ import { HomePage } from './pages/HomePage';
 import { PastSessionsPage } from './pages/PastSessionsPage';
 import { ResidentsPage } from './pages/ResidentsPage';
 import { AboutPage } from './pages/AboutPage';
+import { TeamPage } from './pages/TeamPage';
 import { pastSessions, type PastSessionId } from './data/pastSessions';
 
 function parseHashState(): { page: PageRoute; pastId: PastSessionId } {
@@ -28,6 +29,10 @@ function parseHashState(): { page: PageRoute; pastId: PastSessionId } {
 
   if (hash === 'about') {
     return { page: 'about', pastId: 'vol-3' };
+  }
+
+  if (hash === 'team' || hash === 'meet-the-team') {
+    return { page: 'team', pastId: 'vol-3' };
   }
 
   if (hash === 'past/vol-1' || hash === 'vol-1') {
@@ -80,6 +85,8 @@ export function App() {
       document.title = 'Resident DJs — SUB HARMONIC SESSIONS';
     } else if (page === 'about') {
       document.title = 'About — SUB HARMONIC SESSIONS';
+    } else if (page === 'team') {
+      document.title = 'Meet the Team — SUB HARMONIC SESSIONS';
     } else if (page === 'home') {
       document.title = 'SUB HARMONIC SESSIONS IV — Current Flyer & Lineup';
     } else {
@@ -99,7 +106,9 @@ export function App() {
             ? '#/residents'
             : nextPage === 'about'
               ? '#/about'
-              : `#/past/${activePastSession}`;
+              : nextPage === 'team'
+                ? '#/team'
+                : `#/past/${activePastSession}`;
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
@@ -148,7 +157,7 @@ export function App() {
   const themeClass =
     page === 'past'
       ? `theme-shell ${activeSessionObj.themeClass}`
-      : page === 'residents' || page === 'about'
+      : page === 'residents' || page === 'about' || page === 'team'
         ? 'theme-shell session-theme-vol1'
         : 'theme-shell session-theme-current';
 
@@ -177,6 +186,8 @@ export function App() {
       )}
 
       {page === 'about' && <AboutPage onNavigate={navigateTo} />}
+
+      {page === 'team' && <TeamPage onNavigate={navigateTo} onOpenLightbox={openLightbox} />}
 
       {page === 'past' && (
         <PastSessionsPage

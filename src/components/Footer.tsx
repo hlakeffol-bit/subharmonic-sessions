@@ -88,6 +88,15 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
                 <button
                   type="button"
                   className="footer-link-btn"
+                  onClick={() => onNavigate('team')}
+                >
+                  Meet the Team
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="footer-link-btn"
                   onClick={onJumpToEmail}
                 >
                   Email List
