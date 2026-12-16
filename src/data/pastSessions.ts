@@ -42,6 +42,7 @@ export interface SessionArtist {
   id: string;
   name: string;
   role: string;
+  isHeadliner?: boolean;
   setSlot?: string;
   origin: string;
   genres: string[];
@@ -115,6 +116,7 @@ export const pastSessions: PastSession[] = [
         id: 'v3-souljunk',
         name: 'SOULJUNK',
         role: 'Headliner',
+        isHeadliner: true,
         origin: 'Nashville, TN',
         genres: ['Drum & Bass'],
         bio: 'Nate Frazier, a Drum and Bass DJ and producer based in Nashville, Tennessee, has been holding down his craft for over a decade. Since releasing his own music in 2023, he has co-headlined The First Strike Tour, had tracks featured during NBA, NHL, and NFL games, and performed at festivals across the US.',
@@ -183,13 +185,26 @@ export const pastSessions: PastSession[] = [
     address: '300 McKinley St., Lafayette, LA 70501',
     presenters: 'Little Sounds × Duck N’ Moose Productions',
     summary:
-      'Back at Freetown Boom Boom Room for Volume 2—six straight hours from SoL at 8 PM through Trippin Sax at midnight and Gzzrd closing out at 1 AM.',
+      'Back at Freetown Boom Boom Room for Volume 2—headlined by Trippin Sax at midnight with Gzzrd, D.PAD, Diskade, BA$H, and SoL.',
     flyer: {
       image: flyerVol2,
       alt: 'Subharmonic Sessions Volume 2 notebook set times flyer for Oct 9 at Freetown Boom Boom Room',
       caption: 'Volume 2 Set Times Flyer — Freetown Boom Boom Room (Oct 9, 2026)',
     },
     artists: [
+      {
+        id: 'v2-trippin-sax',
+        name: 'TRIPPIN SAX',
+        role: 'Headliner',
+        isHeadliner: true,
+        setSlot: '12:00 AM – 1:00 AM',
+        origin: 'Louisiana',
+        genres: ['Live Sax', 'Bass', 'Electronic'],
+        bio: 'Headlined Subharmonic Sessions Volume 2 in the midnight slot at Freetown Boom Boom Room.',
+        thumbImage: thumbTrippinSax,
+        cardImage: bioTrippinSax,
+        cardAlt: 'Volume 2 notebook spotlight card for Trippin Sax',
+      },
       {
         id: 'v2-gzzrd',
         name: 'GZZRD',
@@ -201,18 +216,6 @@ export const pastSessions: PastSession[] = [
         thumbImage: thumbGzzrdV2,
         cardImage: bioGzzrdV2,
         cardAlt: 'Volume 2 notebook spotlight card for Gzzrd',
-      },
-      {
-        id: 'v2-trippin-sax',
-        name: 'TRIPPIN SAX',
-        role: 'Headliner',
-        setSlot: '12:00 AM – 1:00 AM',
-        origin: 'Louisiana',
-        genres: ['Live Sax', 'Bass', 'Electronic'],
-        bio: 'Headlined Subharmonic Sessions Volume 2 in the midnight slot at Freetown Boom Boom Room.',
-        thumbImage: thumbTrippinSax,
-        cardImage: bioTrippinSax,
-        cardAlt: 'Volume 2 notebook spotlight card for Trippin Sax',
       },
       {
         id: 'v2-d-pad',
@@ -277,7 +280,7 @@ export const pastSessions: PastSession[] = [
     address: '300 McKinley St., Lafayette, LA 70501',
     presenters: 'Little Sounds × Duck N’ Moose Productions × Farrington Enterprises',
     summary:
-      'The very first Subharmonic Sessions at Freetown Boom Boom Room—kicking off the series with Chilly Nelson, MC1R, Subcybin, Tree Gaud (Special Guest), and OhNoItsDoug.',
+      'The very first Subharmonic Sessions at Freetown Boom Boom Room—headlined by Special Guest Tree Gaud alongside Subcybin, OhNoItsDoug, MC1R, and Chilly Nelson.',
     flyer: {
       image: flyerVol1,
       alt: 'Subharmonic Sessions Volume 1 original flyer for Sept 4 at Freetown Boom Boom Room featuring Chilly Nelson, MC1R, Subcybin, Special Guest, and OhNoItsDoug',
@@ -293,28 +296,14 @@ export const pastSessions: PastSession[] = [
     ],
     artists: [
       {
-        id: 'v1-chilly-nelson',
-        name: 'CHILLY NELSON',
-        role: 'Opening Set',
-        setSlot: '9:00 PM – 10:00 PM',
-        origin: 'Gulf Coast / Lafayette, LA',
-        genres: ['Underground House', 'Disco', 'Techno', 'Open Format'],
-        bio: 'Since 2011, Chilly Nelson has built a reputation as a dedicated selector across the Gulf Coast spanning underground house, classic disco, and raw techno—and co-curates the monthly showcase My House Is Your House.',
-        thumbImage: thumbChillyNelson,
-        cardImage: bioChillyNelson,
-        cardAlt: 'Volume 1 artist showcase bio card for Chilly Nelson',
-      },
-      {
-        id: 'v1-mc1r',
-        name: 'MC1R',
-        role: 'Support',
-        setSlot: '10:00 PM – 11:00 PM',
-        origin: 'Louisiana',
-        genres: ['House', 'DnB', '140 Dub', 'Downtempo', 'Techno'],
-        bio: 'Coming from a classical background performing cello and piano in orchestras and concert halls, MC1R blends classical instrumentation with bass music across House, DnB, 140, Downtempo, and Techno.',
-        thumbImage: thumbMc1r,
-        cardImage: bioMc1r,
-        cardAlt: 'Volume 1 artist showcase bio card for MC1R',
+        id: 'v1-tree-gaud',
+        name: 'TREE GAUD',
+        role: 'Headliner · Special Guest',
+        isHeadliner: true,
+        setSlot: '12:00 AM – 1:00 AM',
+        origin: 'Gulf Coast',
+        genres: ['Deep Dubstep', '140', 'Bass'],
+        bio: 'Surprise Special Guest headliner for the midnight slot at the very first Subharmonic Sessions at Freetown Boom Boom Room.',
       },
       {
         id: 'v1-subcybin',
@@ -333,15 +322,6 @@ export const pastSessions: PastSession[] = [
         ],
       },
       {
-        id: 'v1-tree-gaud',
-        name: 'TREE GAUD',
-        role: 'Special Guest',
-        setSlot: '12:00 AM – 1:00 AM',
-        origin: 'Gulf Coast',
-        genres: ['Deep Dubstep', '140', 'Bass'],
-        bio: 'Surprise Special Guest for the midnight slot at the very first Subharmonic Sessions at Freetown Boom Boom Room.',
-      },
-      {
         id: 'v1-ohnoitsdoug',
         name: 'OHNOITSDOUG',
         role: 'Closing Set',
@@ -349,6 +329,30 @@ export const pastSessions: PastSession[] = [
         origin: 'Louisiana',
         genres: ['Bass', 'Dubstep', 'Electronic'],
         bio: 'Closed out the inaugural Subharmonic Sessions in the 1–2 AM slot at Freetown Boom Boom Room.',
+      },
+      {
+        id: 'v1-mc1r',
+        name: 'MC1R',
+        role: 'Support',
+        setSlot: '10:00 PM – 11:00 PM',
+        origin: 'Louisiana',
+        genres: ['House', 'DnB', '140 Dub', 'Downtempo', 'Techno'],
+        bio: 'Coming from a classical background performing cello and piano in orchestras and concert halls, MC1R blends classical instrumentation with bass music across House, DnB, 140, Downtempo, and Techno.',
+        thumbImage: thumbMc1r,
+        cardImage: bioMc1r,
+        cardAlt: 'Volume 1 artist showcase bio card for MC1R',
+      },
+      {
+        id: 'v1-chilly-nelson',
+        name: 'CHILLY NELSON',
+        role: 'Opening Set',
+        setSlot: '9:00 PM – 10:00 PM',
+        origin: 'Gulf Coast / Lafayette, LA',
+        genres: ['Underground House', 'Disco', 'Techno', 'Open Format'],
+        bio: 'Since 2011, Chilly Nelson has built a reputation as a dedicated selector across the Gulf Coast spanning underground house, classic disco, and raw techno—and co-curates the monthly showcase My House Is Your House.',
+        thumbImage: thumbChillyNelson,
+        cardImage: bioChillyNelson,
+        cardAlt: 'Volume 1 artist showcase bio card for Chilly Nelson',
       },
     ],
   },

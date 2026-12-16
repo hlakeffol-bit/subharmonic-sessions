@@ -34,7 +34,7 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: 'Invalid email address.' });
     }
 
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var sheet = SpreadsheetApp.openById('15EpmXD-Av-HLm6ObsdTDe6dlDWJeACJthwn-288ofoQ').getSheets()[0];
 
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(['Timestamp', 'Email', 'Name', 'City', 'Source']);

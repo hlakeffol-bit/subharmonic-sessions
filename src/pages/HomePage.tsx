@@ -320,8 +320,10 @@ export function HomePage({
           </div>
 
           <div className="current-djs-grid">
-            {currentSession.djs.map((dj, index) => {
-              const isHeadliner = dj.billing === 'HEADLINER';
+            {[...currentSession.djs]
+              .sort((a, b) => (a.billing === 'HEADLINER' ? 0 : 1) - (b.billing === 'HEADLINER' ? 0 : 1))
+              .map((dj, index) => {
+                const isHeadliner = dj.billing === 'HEADLINER';
 
               // Special Dual-Profile B2B Card (GZZRD × SUBCYBIN — photos & bios for both)
               if (dj.b2bArtists && dj.b2bArtists.length > 0) {

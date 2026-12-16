@@ -1179,6 +1179,20 @@
   grid-template-columns: 168px minmax(0, 1fr);
 }
 
+.alumni-card--headliner {
+  grid-column: 1 / -1;
+  border-color: var(--border-strong);
+}
+
+.alumni-card--headliner.alumni-card--with-card {
+  grid-template-columns: 225px minmax(0, 1fr);
+}
+
+.alumni-card__name--headliner {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  line-height: 1.05;
+}
+
 .alumni-card:hover {
   border-color: var(--border-strong);
   transform: translateY(-2px);
@@ -1557,6 +1571,7 @@
   }
 
   .alumni-card--with-card,
+  .alumni-card--headliner.alumni-card--with-card,
   .dj-card--with-media,
   .dj-card--headliner.dj-card--with-media,
   .b2b-person {

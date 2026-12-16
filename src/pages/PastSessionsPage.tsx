@@ -212,42 +212,57 @@ export function PastSessionsPage({
           </div>
 
           <div className="alumni-grid">
-            {session.artists.map((artist) => (
-              <article
-                key={artist.id}
-                id={`past-artist-${artist.id}`}
-                className={`alumni-card ${artist.cardImage ? 'alumni-card--with-card' : ''}`}
-              >
-                {artist.cardImage && (
-                  <button
-                    type="button"
-                    className="alumni-card__media"
-                    onClick={() => openArtistCard(artist.id)}
-                    aria-label={`Inspect ${session.shortLabel} card for ${artist.name}`}
+            {[...session.artists]
+              .sort((a, b) => {
+                const aHead = a.isHeadliner || a.role.toLowerCase().includes('headliner') ? 0 : 1;
+                const bHead = b.isHeadliner || b.role.toLowerCase().includes('headliner') ? 0 : 1;
+                return aHead - bHead;
+              })
+              .map((artist) => {
+                const isHeadliner =
+                  Boolean(artist.isHeadliner) || artist.role.toLowerCase().includes('headliner');
+
+                return (
+                  <article
+                    key={artist.id}
+                    id={`past-artist-${artist.id}`}
+                    className={`alumni-card ${artist.cardImage ? 'alumni-card--with-card' : ''} ${
+                      isHeadliner ? 'alumni-card--headliner' : ''
+                    }`}
                   >
-                    <img
-                      src={artist.thumbImage ?? artist.cardImage}
-                      alt={artist.cardAlt ?? artist.name}
-                    />
-                    <span className="alumni-card__media-badge">
-                      <Maximize2 size={10} style={{ marginRight: '4px', verticalAlign: '-1px' }} />
-                      Full Card
-                    </span>
-                  </button>
-                )}
+                    {artist.cardImage && (
+                      <button
+                        type="button"
+                        className="alumni-card__media"
+                        onClick={() => openArtistCard(artist.id)}
+                        aria-label={`Inspect ${session.shortLabel} card for ${artist.name}`}
+                      >
+                        <img
+                          src={artist.thumbImage ?? artist.cardImage}
+                          alt={artist.cardAlt ?? artist.name}
+                        />
+                        <span className="alumni-card__media-badge">
+                          <Maximize2 size={10} style={{ marginRight: '4px', verticalAlign: '-1px' }} />
+                          Full Card
+                        </span>
+                      </button>
+                    )}
 
-                <div className="alumni-card__body">
-                  <div className="alumni-card__meta">
-                    <span className="tag tag--red">{artist.role}</span>
-                    {artist.setSlot && <span className="tag">{artist.setSlot}</span>}
-                    <span className="mono-label">{artist.origin}</span>
-                  </div>
+                    <div className="alumni-card__body">
+                      <div className="alumni-card__meta">
+                        <span className="tag tag--red">{artist.role}</span>
+                        {artist.setSlot && <span className="tag">{artist.setSlot}</span>}
+                        <span className="mono-label">{artist.origin}</span>
+                      </div>
 
-                  <h4 className="display-h3" style={{ fontSize: '1.55rem', textTransform: 'uppercase' }}>
-                    {artist.name}
-                  </h4>
+                      <h4
+                        className={`display-h3 ${isHeadliner ? 'alumni-card__name--headliner' : ''}`}
+                        style={{ fontSize: isHeadliner ? undefined : '1.55rem', textTransform: 'uppercase' }}
+                      >
+                        {artist.name}
+                      </h4>
 
-                  <p className="alumni-card__bio">{artist.bio}</p>
+                      <p className="alumni-card__bio">{artist.bio}</p>
 
                   <div className="dj-card__tags">
                     {artist.genres.map((genre) => (
@@ -282,9 +297,10 @@ export function PastSessionsPage({
                       )}
                     </div>
                   )}
-                </div>
-              </article>
-            ))}
+                    </div>
+                  </article>
+                );
+              })}
           </div>
         </div>
       </section>
