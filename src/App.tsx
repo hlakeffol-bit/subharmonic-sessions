@@ -139,7 +139,9 @@ export function App() {
   const themeClass =
     page === 'past'
       ? `theme-shell ${activeSessionObj.themeClass}`
-      : 'theme-shell session-theme-current';
+      : page === 'residents'
+        ? 'theme-shell session-theme-vol1'
+        : 'theme-shell session-theme-current';
 
   return (
     <div className={themeClass}>

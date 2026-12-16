@@ -1658,7 +1658,7 @@
   gap: 0.5rem;
   padding: 1rem;
   border-right: 1px solid var(--border-medium);
-  background: radial-gradient(circle at 50% 40%, rgba(180, 20, 30, 0.28), #050505 70%);
+  background: radial-gradient(circle at 50% 40%, var(--accent-red-soft), #050505 70%);
   text-align: center;
 }
 .resident-card__monogram-name {

@@ -88,10 +88,6 @@ export function PastSessionsPage({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', maxWidth: '660px' }}>
               <span className="mono-label mono-label--red">PAST SESSIONS // ARCHIVE</span>
               <h1 className="display-h1">Previous Sessions</h1>
-              <p className="section-head__desc">
-                Select a volume below to view its flyer, lineup, and artist cards—the whole page
-                shifts to match each session’s original artwork and vibe.
-              </p>
             </div>
           </div>
 
