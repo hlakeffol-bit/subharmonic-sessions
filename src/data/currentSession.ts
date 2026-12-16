@@ -1,13 +1,20 @@
 import flyerVol4 from '../assets/flyer-vol4.webp';
 import flyerGiveaway from '../assets/flyer-v4-giveaway.webp';
-import cardGzzrd from '../assets/card-v4-gzzrd.webp';
-import cardSol from '../assets/card-v4-sol.webp';
+import cardDublink from '../assets/card-v4-dublink.webp';
+import cardYodev from '../assets/card-v4-yodev.webp';
 import cardAnimalDrums from '../assets/card-v4-animal-drums.webp';
-import bioSubcybin from '../assets/bio-subcybin.webp';
-import thumbGzzrd from '../assets/thumb-gzzrd.webp';
-import thumbSolV4 from '../assets/thumb-sol-v4.webp';
+import cardGzzrd from '../assets/card-v4-gzzrd.webp';
+import cardSubcybinV4 from '../assets/card-v4-subcybin.webp';
+import cardSol from '../assets/card-v4-sol.webp';
+import cardSnupi from '../assets/card-v4-snupi.webp';
+
+import thumbDublink from '../assets/thumb-dublink.webp';
+import thumbYodev from '../assets/thumb-yodev.webp';
 import thumbAnimalDrums from '../assets/thumb-animal-drums.webp';
-import thumbSubcybin from '../assets/thumb-subcybin.webp';
+import thumbGzzrd from '../assets/thumb-gzzrd.webp';
+import thumbSubcybinV4 from '../assets/thumb-subcybin-v4.webp';
+import thumbSolV4 from '../assets/thumb-sol-v4.webp';
+import thumbSnupi from '../assets/thumb-snupi.webp';
 
 export interface B2BArtistProfile {
   id: string;
@@ -85,9 +92,12 @@ export const currentSession = {
       id: 'dublink',
       name: 'DUBLINK',
       billing: 'HEADLINER',
-      origin: 'Deep 140 / Dubstep',
+      origin: 'The Depths',
       genres: ['Deep Dubstep', '140'],
       bio: 'Headlining Session IV at The Pit—deep dubstep and 140 producer with releases on Duploc, Sacred Hive, and The Dub Emporium.',
+      thumbImage: thumbDublink,
+      cardImage: cardDublink,
+      cardAlt: 'Subharmonic Sessions IV artist card for Dublink by @magii.png',
       links: [
         { label: 'dublink.net', href: 'https://www.dublink.net/' },
         { label: 'SoundCloud', href: 'https://soundcloud.com/search?q=dublink' },
@@ -98,8 +108,11 @@ export const currentSession = {
       name: 'YODEV',
       billing: 'DIRECT SUPPORT',
       origin: 'Paducah, KY',
-      genres: ['Deep Dubstep', '140', 'Bass'],
-      bio: 'Bringing deep underground bass and 140 down from Kentucky for direct support at The Pit.',
+      genres: ['Deepbass', '140', 'Dubstep'],
+      bio: 'Bringing deepbass, 140, and dubstep down from Paducah, Kentucky for direct support at The Pit.',
+      thumbImage: thumbYodev,
+      cardImage: cardYodev,
+      cardAlt: 'Subharmonic Sessions IV artist card for Yodev by @magii.png',
       links: [{ label: 'SoundCloud', href: 'https://soundcloud.com/search?q=yodev' }],
     },
     {
@@ -117,9 +130,9 @@ export const currentSession = {
       id: 'gzzrd-x-subcybin',
       name: 'GZZRD × SUBCYBIN',
       billing: 'B2B',
-      origin: 'Baton Rouge & Lafayette, LA',
-      genres: ['Deep Dub', '140', 'Trap', 'DnB', 'Experimental Bass', 'UKG'],
-      bio: 'Back-to-back set from Baton Rouge’s Gzzrd and Lafayette’s Subcybin.',
+      origin: 'Baton Rouge & New Orleans, LA',
+      genres: ['Deep Dub', '140', 'Trap', 'Left Field', 'Deep Dubstep'],
+      bio: 'Back-to-back set from Baton Rouge’s Gzzrd and Subcybin.',
       b2bArtists: [
         {
           id: 'gzzrd',
@@ -134,12 +147,12 @@ export const currentSession = {
         {
           id: 'subcybin',
           name: 'SUBCYBIN',
-          origin: 'Lafayette, LA',
-          genres: ['Deep Dubstep', '140', 'DnB', 'Experimental Bass', 'UKG'],
-          bio: 'Emerging in 2019 from Lafayette, Louisiana, SUBCYBIN (Dylan Fryoux) blends deep dubstep, 140, drum & bass, experimental bass, and UKG around one message: “Expand consciousness through sound.”',
-          thumbImage: thumbSubcybin,
-          cardImage: bioSubcybin,
-          cardAlt: 'Subharmonic Sessions artist bio card for Subcybin',
+          origin: 'New Orleans / Lafayette, LA',
+          genres: ['Left Field', 'Deep Dubstep', '140', 'DnB', 'UKG'],
+          bio: 'Emerging in 2019 from Lafayette, Louisiana, SUBCYBIN (Dylan Fryoux) blends left field, deep dubstep, 140, drum & bass, and UKG around one message: “Expand consciousness through sound.”',
+          thumbImage: thumbSubcybinV4,
+          cardImage: cardSubcybinV4,
+          cardAlt: 'Subharmonic Sessions IV artist card for Subcybin by @magii.png',
           links: [
             { label: 'SoundCloud', href: 'https://soundcloud.com/subcybin_bass' },
             { label: 'EPK', href: 'https://epkbuilder.com/site/subcybin' },
@@ -162,9 +175,12 @@ export const currentSession = {
       id: 'snupi',
       name: 'SNUPI',
       billing: 'SUPPORT',
-      origin: 'Louisiana',
-      genres: ['Bass', 'Electronic'],
-      bio: 'Rounding out the Subharmonic Sessions IV lineup at The Pit.',
+      origin: 'New Orleans, LA',
+      genres: ['Dubstep', 'Experimental Bass', 'UKG'],
+      bio: 'New Orleans selector bringing dubstep, experimental bass, and UKG to The Pit for Subharmonic Sessions IV.',
+      thumbImage: thumbSnupi,
+      cardImage: cardSnupi,
+      cardAlt: 'Subharmonic Sessions IV artist card for Snupi by @magii.png',
     },
   ] as CurrentDJ[],
 };

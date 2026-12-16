@@ -551,6 +551,15 @@
   padding: clamp(1.5rem, 3vw, 2.25rem);
 }
 
+.dj-card--headliner.dj-card--with-media {
+  padding: 0;
+  grid-template-columns: 230px minmax(0, 1fr);
+}
+
+.dj-card--headliner.dj-card--with-media .dj-card__content {
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+}
+
 .dj-card--headliner:hover {
   border-color: var(--text-primary);
 }
@@ -1423,6 +1432,7 @@
 
   .alumni-card--with-card,
   .dj-card--with-media,
+  .dj-card--headliner.dj-card--with-media,
   .b2b-person {
     grid-template-columns: 1fr;
   }
