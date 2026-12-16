@@ -81,9 +81,9 @@ export const siteConfig = {
 
   socialLinks: [
     {
-      label: 'Little Sounds Instagram',
-      handle: '@_littlesounds',
-      href: 'https://instagram.com/_littlesounds',
+      label: 'Sub Harmonic Sessions Instagram',
+      handle: '@subharmonicsessions',
+      href: 'https://www.instagram.com/subharmonicsessions?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==',
     },
     {
       label: 'Sub Harmonic Sessions IV on Posh',
