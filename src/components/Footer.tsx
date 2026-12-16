@@ -43,9 +43,18 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
                 <button
                   type="button"
                   className="footer-link-btn"
+                  onClick={() => onNavigate('portal')}
+                >
+                  Entrance Screen
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="footer-link-btn"
                   onClick={() => onNavigate('home')}
                 >
-                  Main — Current Session IV &amp; DJs
+                  Current Session IV &amp; DJs
                 </button>
               </li>
               <li>
@@ -54,7 +63,7 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
                   className="footer-link-btn"
                   onClick={() => onNavigate('artists')}
                 >
-                  Previous Artists Archive
+                  Previous Artists
                 </button>
               </li>
               <li>
@@ -63,7 +72,7 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
                   className="footer-link-btn"
                   onClick={() => onNavigate('flyers')}
                 >
-                  Previous Flyers Gallery
+                  Previous Flyers
                 </button>
               </li>
               <li>
@@ -72,14 +81,14 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
                   className="footer-link-btn"
                   onClick={onJumpToEmail}
                 >
-                  Join the Email Drop List
+                  Email List
                 </button>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="footer-col-title">Connect &amp; RSVP</h4>
+            <h4 className="footer-col-title">Links</h4>
             <ul className="footer-links">
               {siteConfig.socialLinks.map((link) => (
                 <li key={link.href}>
@@ -105,7 +114,7 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
 
         <div className="footer-bottom">
           <span>© 2026 Subharmonic Sessions • Little Sounds × Duck N’ Moose Productions</span>
-          <span>Lafayette, Louisiana • Custom Horn-Loaded Sound</span>
+          <span>Lafayette, LA • {siteConfig.tagline}</span>
         </div>
       </div>
     </footer>

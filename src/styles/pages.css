@@ -496,6 +496,46 @@
   position: relative;
 }
 
+.dj-card--with-media {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+}
+
+.dj-card__media {
+  border: 0;
+  padding: 0;
+  background: #050505;
+  border-right: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.dj-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 340ms var(--ease-out);
+}
+
+.dj-card__media:hover img {
+  transform: scale(1.04);
+}
+
+.dj-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.dj-card--with-media .dj-card__content {
+  padding: 1.4rem;
+}
+
 .dj-card:hover {
   border-color: var(--border-strong);
   background: var(--bg-elevated);
@@ -574,6 +614,48 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
+}
+
+/* Session IV Giveaway Callout */
+.giveaway-banner {
+  margin-top: 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  gap: 1.35rem;
+  align-items: center;
+  padding: 1.15rem 1.4rem;
+}
+
+.giveaway-banner__thumb {
+  border: 1px solid var(--border-subtle);
+  padding: 0;
+  background: #040404;
+  overflow: hidden;
+  display: block;
+}
+
+.giveaway-banner__thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  transition: transform 300ms var(--ease-out);
+}
+
+.giveaway-banner__thumb:hover img {
+  transform: scale(1.04);
+}
+
+.giveaway-banner__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.session-notes-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* ========================
@@ -1276,23 +1358,27 @@
   .current-djs-grid,
   .archive-teasers,
   .session-notes-grid,
+  .session-notes-grid--three,
   .flyers-grid,
   .hero__meta-grid,
-  .email-form__row {
+  .email-form__row,
+  .giveaway-banner {
     grid-template-columns: 1fr;
   }
 
-  .alumni-card--with-card {
+  .giveaway-banner__thumb {
+    max-width: 180px;
+  }
+
+  .alumni-card--with-card,
+  .dj-card--with-media {
     grid-template-columns: 1fr;
   }
 
-  .alumni-card__media {
+  .alumni-card__media,
+  .dj-card__media {
     border-right: 0;
     border-bottom: 1px solid var(--border-subtle);
     max-height: 290px;
-  }
-
-  .wave-band__inner {
-    flex-wrap: wrap;
   }
 }

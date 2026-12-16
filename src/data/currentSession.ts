@@ -1,24 +1,28 @@
 import flyerVol4 from '../assets/flyer-vol4.webp';
+import flyerGiveaway from '../assets/flyer-v4-giveaway.webp';
+import cardGzzrd from '../assets/card-v4-gzzrd.webp';
+import cardSol from '../assets/card-v4-sol.webp';
+import cardAnimalDrums from '../assets/card-v4-animal-drums.webp';
 import bioSubcybin from '../assets/bio-subcybin.webp';
 
 export interface CurrentDJ {
   id: string;
   name: string;
-  billing: 'HEADLINER' | 'DIRECT SUPPORT' | 'FEATURED' | 'SPECIAL B2B' | 'LOCAL SUPPORT';
+  billing: 'HEADLINER' | 'DIRECT SUPPORT' | 'FEATURED' | 'B2B' | 'SUPPORT';
   origin: string;
   genres: string[];
   bio: string;
-  highlights?: string[];
+  cardImage?: string;
+  cardAlt?: string;
   links?: {
     label: string;
     href: string;
   }[];
-  bioCardImage?: string;
 }
 
 export const currentSession = {
   editionNumber: 'IV',
-  editionLabel: 'VOLUME 04',
+  editionLabel: 'SESSION IV',
   title: 'Subharmonic Sessions IV',
   presentedBy: 'Little Sounds × Duck N’ Moose Productions',
   dateDisplay: 'Friday, December 18, 2026',
@@ -29,37 +33,42 @@ export const currentSession = {
     name: 'The Pit',
     addressLine1: '130 N Ambassador Caffery Pkwy',
     addressLine2: 'Scott, LA 70583',
-    region: 'Lafayette Metro / Acadiana',
+    region: 'Lafayette / Scott, LA',
     mapsUrl: 'https://maps.google.com/?q=130+N+Ambassador+Caffery+Pkwy+Scott+LA+70583',
   },
   admission: {
     rsvpUrl: 'https://posh.vip/e/subharmonic-sessions-iv',
     rsvpLabel: 'RSVP on Posh',
-    doorNote: 'Tickets available at the door',
+    doorNote: 'Tickets at the door — RSVP on Posh for the merch giveaway',
     tiers: [
-      { label: '21+ Admission', price: '$20', detail: 'At the door with valid ID' },
-      { label: '18+ Admission', price: '$25', detail: 'At the door with valid ID' },
+      { label: '21+ Admission', price: '$20', detail: 'At the door' },
+      { label: '18+ Admission', price: '$25', detail: 'At the door' },
     ],
   },
   about:
-    'Little Sounds and Duck N’ Moose collaborate to bring Dublink, Yodev, Animal Drums, Gzzrd × Subcybin, Sol, and Snupi to the swamps of Lafayette. Bringing full custom sound and heavy production for Volume IV at The Pit.',
+    'Little Sounds and Duck N’ Moose collab to bring Dublink, Yodev, Animal Drums, Gzzrd × Subcybin, Sol, and Snupi to Lafayette. Bringing full production out to The Pit for Session IV.',
   flyer: {
     src: flyerVol4,
-    alt: 'Official Subharmonic Sessions IV flyer — Dec 18, 2026 at The Pit featuring Dublink, Yodev, Animal Drums, Gzzrd x Subcybin, Sol, and Snupi',
+    alt: 'Official Subharmonic Sessions IV flyer — 12/18/26 at The Pit featuring Dublink, Yodev, Animal Drums, Gzzrd x Subcybin, Sol, and Snupi',
     artistCredit: '@magii.png',
-    editionTag: 'CURRENT FLYER // VOL. IV',
+    editionTag: 'CURRENT FLYER // SESSION IV',
+  },
+  giveaway: {
+    image: flyerGiveaway,
+    title: 'Posh RSVP Merch Giveaway',
+    description:
+      'RSVP on Posh for a chance to win a Subcybin trucker hat and a Gzzrd Carhartt pocket tee. Winner announced day of show (12/18/26).',
   },
   djs: [
     {
       id: 'dublink',
       name: 'DUBLINK',
       billing: 'HEADLINER',
-      origin: 'US Underground 140',
-      genres: ['Deep Dubstep', '140', 'Sound System Bass'],
-      bio: 'Weighty, razor-sharp 140 dubstep producer with releases championed by Duploc, Sacred Hive, and The Dub Emporium. Known for surgical sub-bass pressure, raw percussion, and dubplates built strictly for custom rigs.',
-      highlights: ['Duploc Premiere', 'Sacred Hive', 'The Dub Emporium'],
+      origin: 'Deep 140 / Dubstep',
+      genres: ['Deep Dubstep', '140'],
+      bio: 'Headlining Session IV at The Pit—deep dubstep and 140 producer with releases on Duploc, Sacred Hive, and The Dub Emporium.',
       links: [
-        { label: 'Website', href: 'https://www.dublink.net/' },
+        { label: 'dublink.net', href: 'https://www.dublink.net/' },
         { label: 'SoundCloud', href: 'https://soundcloud.com/search?q=dublink' },
       ],
     },
@@ -68,51 +77,52 @@ export const currentSession = {
       name: 'YODEV',
       billing: 'DIRECT SUPPORT',
       origin: 'Paducah, KY',
-      genres: ['Deep 140', 'Experimental Bass', 'Halftime'],
-      bio: 'Mid-South underground bass producer weaving hypnotic low-end textures, intricate halftime percussion, and murky sub-frequencies. Fresh off regional festival and showcase runs across the South.',
-      highlights: ['Regional Showcase Alumni', 'Deep Low-End Sound Design'],
+      genres: ['Deep Dubstep', '140', 'Bass'],
+      bio: 'Bringing deep underground bass and 140 down from Kentucky for direct support at The Pit.',
       links: [{ label: 'SoundCloud', href: 'https://soundcloud.com/search?q=yodev' }],
     },
     {
       id: 'animal-drums',
       name: 'ANIMAL DRUMS',
       billing: 'FEATURED',
-      origin: 'South Louisiana',
-      genres: ['Percussive Bass', '140', 'Leftfield'],
-      bio: 'High-impact rhythmic bass selector pushing primal drum grooves and heavy sub-bass architecture designed to rattle the floor from front to back at The Pit.',
-      highlights: ['Sessions IV Special Addition'],
+      origin: '???',
+      genres: ['Dubstep'],
+      bio: 'Weapon choice: Dubstep. Origin: ??? — pulling up to The Pit for Subharmonic Sessions IV.',
+      cardImage: cardAnimalDrums,
+      cardAlt: 'Subharmonic Sessions IV artist card for Animal Drums by @magii.png',
     },
     {
       id: 'gzzrd-x-subcybin',
       name: 'GZZRD × SUBCYBIN',
-      billing: 'SPECIAL B2B',
-      origin: 'Lafayette, LA',
-      genres: ['Deep Dubstep', '140', 'DnB', 'Experimental Bass', 'UKG'],
-      bio: 'A hometown back-to-back collision. Lafayette’s own SUBCYBIN (Dylan Fryoux — Headbang Society, The Widdfam, Psychocybin Recordings, The Dub Emporium) links up with GZZRD for an extended swamp-born 140 & experimental bass rinse-out.',
-      highlights: ['3× Subharmonic Sessions Veteran', 'Lafayette Hometown B2B', 'The Widdfam / The Dub Emporium'],
+      billing: 'B2B',
+      origin: 'Baton Rouge & Lafayette, LA',
+      genres: ['Deep Dub', '140', 'Trap', 'DnB', 'Experimental Bass', 'UKG'],
+      bio: 'Baton Rouge’s GZZRD (Deep Dub, 140, Trap) going back-to-back with Lafayette’s own SUBCYBIN (Dylan Fryoux — deep dubstep, 140, DnB, experimental bass, and UKG). Both are Subharmonic Sessions alumni returning for Session IV.',
+      cardImage: cardGzzrd,
+      cardAlt: 'Subharmonic Sessions IV artist card for Gzzrd by @magii.png',
       links: [
         { label: 'Subcybin SoundCloud', href: 'https://soundcloud.com/subcybin_bass' },
         { label: 'Subcybin EPK', href: 'https://epkbuilder.com/site/subcybin' },
       ],
-      bioCardImage: bioSubcybin,
     },
     {
       id: 'sol',
       name: 'SOL',
-      billing: 'LOCAL SUPPORT',
-      origin: 'South Louisiana',
-      genres: ['Underground Bass', 'Deep 140', 'Halftime'],
-      bio: 'Acadiana underground selector dialing in moody atmospheres, rolling basslines, and deep pressure to build momentum as the room fills.',
-      highlights: ['South Louisiana Bass Community'],
+      billing: 'SUPPORT',
+      origin: 'Lafayette, LA',
+      genres: ['Downtempo', 'Triphop'],
+      bio: '“Sounds of Light” — Lafayette selector bringing downtempo and triphop vibes back after opening Volume 2.',
+      cardImage: cardSol,
+      cardAlt: 'Subharmonic Sessions IV artist card for SoL by @magii.png',
     },
     {
       id: 'snupi',
       name: 'SNUPI',
-      billing: 'LOCAL SUPPORT',
-      origin: 'South Louisiana',
-      genres: ['Experimental Bass', 'Dubstep', 'Low-End'],
-      bio: 'Setting the tone early for Subharmonic Sessions IV with warped low-end cuts, deep grooves, and heavy warm-up energy on the Little Sounds rig.',
-      highlights: ['Sessions IV Opening Energy'],
+      billing: 'SUPPORT',
+      origin: 'Louisiana',
+      genres: ['Bass', 'Electronic'],
+      bio: 'Rounding out the Subharmonic Sessions IV lineup at The Pit.',
     },
   ] as CurrentDJ[],
+  subcybinBioCard: bioSubcybin,
 };

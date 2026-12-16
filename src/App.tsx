@@ -34,7 +34,7 @@ export function App() {
   useEffect(() => {
     const titles: Record<PageRoute, string> = {
       portal: 'SUBHARMONIC SESSIONS',
-      home: 'SUBHARMONIC SESSIONS — Current Flyer & DJs',
+      home: 'SUBHARMONIC SESSIONS IV — Current Flyer & Lineup',
       artists: 'Previous Artists — SUBHARMONIC SESSIONS',
       flyers: 'Previous Flyers — SUBHARMONIC SESSIONS',
     };
@@ -76,7 +76,7 @@ export function App() {
   }
 
   return (
-    <>
+    <div className="session-theme-current">
       <Navbar
         currentPage={page}
         onNavigate={navigateTo}
@@ -115,7 +115,7 @@ export function App() {
           onChangeIndex={(index) => setLightbox((prev) => (prev ? { ...prev, index } : null))}
         />
       )}
-    </>
+    </div>
   );
 }
 

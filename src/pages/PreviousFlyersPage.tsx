@@ -41,7 +41,7 @@ export function PreviousFlyersPage({
 
   const mainCount = previousFlyers.filter((f) => f.category === 'main-flyer').length;
   const bioCount = previousFlyers.filter((f) => f.category === 'artist-spotlight').length;
-  const originCount = previousFlyers.filter((f) => f.category === 'origin-graphic').length;
+  const lsCount = previousFlyers.filter((f) => f.category === 'little-sounds').length;
 
   return (
     <main>
@@ -55,16 +55,16 @@ export function PreviousFlyersPage({
             onClick={() => onNavigate('home')}
           >
             <ArrowLeft size={14} aria-hidden="true" />
-            Back to Current Session IV
+            Back to Session IV
           </button>
 
           <div className="page-hero__top">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', maxWidth: '680px' }}>
-              <span className="mono-label mono-label--red">POSTER VAULT // PRINT &amp; DIGITAL ARCHIVE</span>
+              <span className="mono-label mono-label--red">ARCHIVE // VOL. 1 – VOL. 3</span>
               <h1 className="display-h1">Previous Flyers</h1>
               <p className="section-head__desc">
-                Every past flyer, printed handbill, artist spotlight card, and sound-system graphic
-                from the Subharmonic Sessions catalog. Click any piece to inspect it full-screen.
+                All previous Subharmonic Sessions flyers from Volumes 1, 2, and 3 plus artist
+                spotlight cards and Little Sounds graphics. Click any flyer to view full-screen.
               </p>
             </div>
 
@@ -81,7 +81,7 @@ export function PreviousFlyersPage({
                       alt: currentSession.flyer.alt,
                       title: currentSession.title,
                       edition: currentSession.editionLabel,
-                      catalogCode: 'CURRENT // SS-04',
+                      catalogCode: 'CURRENT // VOL. 04',
                       date: `${currentSession.dateDisplay} • ${currentSession.timeDisplay}`,
                       venue: `${currentSession.venue.name} — ${currentSession.venue.addressLine1}, ${currentSession.venue.addressLine2}`,
                       presenters: currentSession.presentedBy,
@@ -94,7 +94,7 @@ export function PreviousFlyersPage({
               }
             >
               <Maximize2 size={14} aria-hidden="true" />
-              Inspect Current Vol. IV Flyer
+              View Current Session IV Flyer
             </button>
           </div>
         </div>
@@ -103,13 +103,13 @@ export function PreviousFlyersPage({
       <section className="section section--tight">
         <div className="container">
           <div className="filter-bar">
-            <div className="filter-tabs" role="tablist" aria-label="Filter archival flyers">
+            <div className="filter-tabs" role="tablist" aria-label="Filter previous flyers">
               {(
                 [
-                  { id: 'all', label: `All Archive (${previousFlyers.length})` },
+                  { id: 'all', label: `All (${previousFlyers.length})` },
                   { id: 'main-flyer', label: `Event Flyers (${mainCount})` },
-                  { id: 'artist-spotlight', label: `Artist Spotlights (${bioCount})` },
-                  { id: 'origin-graphic', label: `Origin & Emblems (${originCount})` },
+                  { id: 'artist-spotlight', label: `Artist Cards (${bioCount})` },
+                  { id: 'little-sounds', label: `Little Sounds (${lsCount})` },
                 ] as { id: FilterOption; label: string }[]
               ).map((tab) => (
                 <button

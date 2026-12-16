@@ -10,7 +10,7 @@ interface PreviousArtistsPageProps {
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
 }
 
-type EditionFilter = 'all' | 'Vol. 3' | 'Vol. 2';
+type EditionFilter = 'all' | 'Vol. 3' | 'Vol. 2' | 'Vol. 1';
 
 export function PreviousArtistsPage({
   onNavigate,
@@ -42,7 +42,7 @@ export function PreviousArtistsPage({
         .map((a) => ({
           id: `bio-${a.id}`,
           src: a.bioCardImage!,
-          alt: a.bioCardAlt ?? `${a.name} official bio card`,
+          alt: a.bioCardAlt ?? `${a.name} artist card`,
           title: `${a.name} — ${a.role}`,
           edition: a.editions.join(' · '),
           date: a.datePlayed,
@@ -72,27 +72,27 @@ export function PreviousArtistsPage({
             onClick={() => onNavigate('home')}
           >
             <ArrowLeft size={14} aria-hidden="true" />
-            Back to Current Session IV
+            Back to Session IV
           </button>
 
           <div className="page-hero__top">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', maxWidth: '680px' }}>
-              <span className="mono-label mono-label--red">ROSTER ARCHIVE // PAST EDITIONS</span>
+              <span className="mono-label mono-label--red">ARCHIVE // VOL. 1 – VOL. 3</span>
               <h1 className="display-h1">Previous Artists</h1>
               <p className="section-head__desc">
-                The touring headliners and South Louisiana selectors who have rattled the floor
-                across previous Subharmonic Sessions volumes at Tsunami and Freetown Boom Boom Room.
+                Every DJ and producer who has played Subharmonic Sessions Volumes 1, 2, and 3 across
+                Freetown Boom Boom Room and Tsunami in Lafayette.
               </p>
             </div>
 
             <div className="page-hero__stats">
               <div className="stat-block">
                 <span className="stat-block__num">{previousArtists.length}</span>
-                <span className="mono-label">Alumni Acts</span>
+                <span className="mono-label">Past Artists</span>
               </div>
               <div className="stat-block">
-                <span className="stat-block__num">2</span>
-                <span className="mono-label">Lafayette Venues</span>
+                <span className="stat-block__num">3</span>
+                <span className="mono-label">Past Volumes</span>
               </div>
             </div>
           </div>
@@ -102,12 +102,13 @@ export function PreviousArtistsPage({
       <section className="section section--tight">
         <div className="container">
           <div className="filter-bar">
-            <div className="filter-tabs" role="tablist" aria-label="Filter previous artists by edition">
+            <div className="filter-tabs" role="tablist" aria-label="Filter previous artists by volume">
               {(
                 [
-                  { id: 'all', label: `All Alumni (${previousArtists.length})` },
+                  { id: 'all', label: `All (${previousArtists.length})` },
                   { id: 'Vol. 3', label: 'Vol. 3 — Tsunami' },
                   { id: 'Vol. 2', label: 'Vol. 2 — Freetown' },
+                  { id: 'Vol. 1', label: 'Vol. 1 — Freetown' },
                 ] as { id: EditionFilter; label: string }[]
               ).map((tab) => (
                 <button
@@ -176,12 +177,12 @@ export function PreviousArtistsPage({
                       type="button"
                       className="alumni-card__media"
                       onClick={() => openArtistBioCard(artist.id)}
-                      aria-label={`Inspect official bio flyer for ${artist.name}`}
+                      aria-label={`Inspect official card for ${artist.name}`}
                     >
                       <img src={artist.bioCardImage} alt={artist.bioCardAlt ?? artist.name} />
                       <span className="alumni-card__media-badge">
                         <Maximize2 size={10} style={{ marginRight: '4px', verticalAlign: '-1px' }} />
-                        Bio Card
+                        Card
                       </span>
                     </button>
                   )}
@@ -191,7 +192,7 @@ export function PreviousArtistsPage({
                       {artist.editions.map((ed) => (
                         <span
                           key={ed}
-                          className={`tag ${ed === 'Vol. 4' ? 'tag--red' : ed === 'Vol. 3' ? 'tag--amber' : ''}`}
+                          className={`tag ${ed === 'Vol. 4' ? 'tag--red' : ''}`}
                         >
                           {ed}
                         </span>
@@ -244,7 +245,7 @@ export function PreviousArtistsPage({
                             className="btn btn--ghost btn--sm"
                             onClick={() => openArtistBioCard(artist.id)}
                           >
-                            Inspect Bio Flyer
+                            View Artist Card
                           </button>
                         )}
                       </div>
@@ -256,10 +257,10 @@ export function PreviousArtistsPage({
           )}
 
           {/* Session Archive Context */}
-          <div className="session-notes-grid">
+          <div className="session-notes-grid session-notes-grid--three">
             {archiveSessionNotes.map((note) => (
               <div key={note.edition} className="session-note-box">
-                <span className="mono-label mono-label--amber">
+                <span className="mono-label mono-label--red">
                   {note.edition} • {note.date}
                 </span>
                 <strong style={{ fontSize: '0.96rem' }}>{note.venue}</strong>
