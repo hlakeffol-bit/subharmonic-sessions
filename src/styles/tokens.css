@@ -46,7 +46,18 @@
   --t-med: 280ms;
 }
 
-/* Entered Site Theme — Current Flyer Vibe (Subharmonic Sessions IV: Pitch Black, Signal Crimson & White Circuitry) */
+/* Smooth theme transition shell */
+.theme-shell {
+  min-height: 100vh;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background-color 280ms ease, color 220ms ease;
+}
+
+/* =====================================================
+   THEME: CURRENT — SESSION IV (@magii.png Red / Black / White)
+   ===================================================== */
 .session-theme-current {
   --bg-void: hsl(0, 0%, 3%);
   --bg-surface: hsl(0, 4%, 7%);
@@ -63,8 +74,6 @@
   --border-medium: hsla(40, 18%, 94%, 0.24);
   --border-strong: hsla(40, 18%, 94%, 0.42);
 
-  min-height: 100vh;
-  background-color: var(--bg-void);
   background-image:
     radial-gradient(ellipse 72% 38% at 50% 0%, hsla(0, 78%, 34%, 0.2), transparent 64%),
     radial-gradient(ellipse 50% 30% at 88% 18%, hsla(0, 72%, 26%, 0.12), transparent 60%);
@@ -111,5 +120,346 @@
 .session-theme-current .email-capture {
   background:
     linear-gradient(135deg, hsla(0, 79%, 47%, 0.14) 0%, hsl(0, 4%, 7%) 54%),
+    var(--bg-surface);
+}
+
+/* =====================================================
+   THEME: VOLUME 3 — TSUNAMI (Black, Gold, Cyan & Magenta Lasers + Italic Speed Type)
+   ===================================================== */
+.session-theme-vol3 {
+  --font-display: 'Chakra Petch', 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+
+  --bg-void: hsl(230, 32%, 4%);
+  --bg-surface: hsl(230, 26%, 8%);
+  --bg-elevated: hsl(228, 24%, 12.5%);
+  --bg-bone: hsl(46, 92%, 57%);
+
+  --text-primary: hsl(48, 30%, 95%);
+  --text-secondary: hsl(222, 16%, 72%);
+  --text-muted: hsl(224, 12%, 52%);
+  --text-on-bone: hsl(230, 35%, 6%);
+
+  --accent-red: hsl(46, 92%, 57%);
+  --accent-red-hover: hsl(48, 98%, 66%);
+  --accent-red-soft: hsla(46, 92%, 57%, 0.16);
+  --accent-amber: hsl(194, 86%, 56%);
+  --accent-amber-soft: hsla(194, 86%, 56%, 0.14);
+
+  --border-subtle: hsla(46, 92%, 57%, 0.2);
+  --border-medium: hsla(46, 92%, 57%, 0.42);
+  --border-strong: hsl(46, 92%, 57%);
+
+  background-image:
+    radial-gradient(ellipse 68% 36% at 50% 0%, hsla(224, 82%, 34%, 0.24), transparent 64%),
+    radial-gradient(ellipse 46% 28% at 88% 12%, hsla(326, 78%, 42%, 0.14), transparent 60%);
+}
+
+.session-theme-vol3 .site-header {
+  background-color: hsla(230, 34%, 4%, 0.96);
+  border-bottom-color: hsla(46, 92%, 57%, 0.4);
+}
+
+.session-theme-vol3 .display-h1,
+.session-theme-vol3 .display-h2,
+.session-theme-vol3 .display-h3 {
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.session-theme-vol3 .btn--primary {
+  background-color: hsl(46, 92%, 57%);
+  border-color: hsl(46, 92%, 57%);
+  color: hsl(230, 35%, 6%);
+}
+
+.session-theme-vol3 .btn--primary:hover {
+  background-color: hsl(48, 98%, 66%);
+  border-color: hsl(48, 98%, 66%);
+  color: hsl(230, 35%, 6%);
+}
+
+.session-theme-vol3 .tag--red {
+  border-color: hsl(46, 92%, 57%);
+  background: hsla(46, 92%, 57%, 0.16);
+  color: hsl(48, 96%, 72%);
+}
+
+.session-theme-vol3 .session-laser-bar {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, #27b9ea 0%, #27b9ea 33%, #8d4be6 33%, #8d4be6 66%, #e1328b 66%, #e1328b 100%);
+}
+
+.session-theme-vol3 .email-capture {
+  background:
+    linear-gradient(135deg, hsla(224, 78%, 36%, 0.2) 0%, hsl(230, 26%, 8%) 56%),
+    var(--bg-surface);
+}
+
+/* =====================================================
+   THEME: VOLUME 2 — FREETOWN (Lined Notebook Paper, Black Ink & Marker Red)
+   ===================================================== */
+.session-theme-vol2 {
+  --font-display: 'Permanent Marker', cursive;
+  --font-body: 'Architects Daughter', 'Space Grotesk', sans-serif;
+
+  --bg-void: hsl(41, 28%, 88%);
+  --bg-surface: hsla(42, 34%, 94%, 0.94);
+  --bg-elevated: hsl(42, 36%, 97%);
+  --bg-bone: hsl(0, 0%, 9%);
+
+  --text-primary: hsl(0, 0%, 8%);
+  --text-secondary: hsl(0, 0%, 24%);
+  --text-muted: hsl(0, 0%, 38%);
+  --text-on-bone: hsl(42, 34%, 95%);
+
+  --accent-red: hsl(0, 74%, 44%);
+  --accent-red-hover: hsl(0, 82%, 38%);
+  --accent-red-soft: hsla(0, 74%, 44%, 0.1);
+  --accent-amber: hsl(212, 65%, 40%);
+  --accent-amber-soft: hsla(212, 65%, 40%, 0.1);
+
+  --border-subtle: hsla(0, 0%, 10%, 0.22);
+  --border-medium: hsla(0, 0%, 10%, 0.55);
+  --border-strong: hsl(0, 0%, 8%);
+
+  background-color: #ece6d8;
+  background-image:
+    linear-gradient(90deg, transparent 0, transparent 58px, rgba(212, 74, 88, 0.34) 58px, rgba(212, 74, 88, 0.34) 60px, transparent 60px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(66, 128, 204, 0.24) 31px,
+      rgba(66, 128, 204, 0.24) 32px
+    );
+  background-attachment: local;
+}
+
+.session-theme-vol2 .site-header {
+  background-color: hsla(41, 28%, 88%, 0.96);
+  border-bottom: 2px solid #141414;
+}
+
+/* Invert pure-white logos into sharp black ink stamps on notebook paper */
+.session-theme-vol2 .brand-mark__logo,
+.session-theme-vol2 .footer-wordmark,
+.session-theme-vol2 .footer-logo-ls,
+.session-theme-vol2 .footer-logo-dnm {
+  filter: invert(1);
+}
+
+.session-theme-vol2 .display-h1,
+.session-theme-vol2 .display-h2,
+.session-theme-vol2 .display-h3 {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.session-theme-vol2 .nav-link {
+  color: #2b2926;
+}
+
+.session-theme-vol2 .nav-link:hover {
+  color: #0e0e0e;
+  border-color: #141414;
+}
+
+.session-theme-vol2 .nav-link--active,
+.session-theme-vol2 .nav-link--active:hover {
+  background-color: #141414;
+  border-color: #141414;
+  color: #f6f2e8;
+}
+
+.session-theme-vol2 .btn--primary {
+  background-color: #c82323;
+  border-color: #141414;
+  color: #ffffff;
+}
+
+.session-theme-vol2 .btn--primary:hover {
+  background-color: #a81b1b;
+  border-color: #141414;
+  color: #ffffff;
+}
+
+.session-theme-vol2 .btn--ghost {
+  background-color: rgba(250, 247, 239, 0.85);
+  color: #141414;
+  border-color: #141414;
+}
+
+.session-theme-vol2 .btn--ghost:hover {
+  background-color: #141414;
+  color: #f6f2e8;
+}
+
+.session-theme-vol2 .filter-tab {
+  background-color: rgba(250, 247, 239, 0.92);
+  color: #141414;
+  border: 1.5px solid #141414;
+}
+
+.session-theme-vol2 .filter-tab:not(.filter-tab--active):hover {
+  background-color: #ffffff;
+  color: #141414;
+}
+
+.session-theme-vol2 .filter-tab--active,
+.session-theme-vol2 .filter-tab--active:hover,
+.session-theme-vol2 .filter-tab--active:focus-visible {
+  background-color: #141414;
+  color: #f6f2e8;
+  border-color: #141414;
+}
+
+.session-theme-vol2 .alumni-card,
+.session-theme-vol2 .session-spotlight-box,
+.session-theme-vol2 .email-capture,
+.session-theme-vol2 .past-flyer-frame {
+  background: rgba(248, 244, 235, 0.95);
+  border: 2px solid #141414;
+  box-shadow: 4px 4px 0 rgba(20, 20, 20, 0.14);
+}
+
+.session-theme-vol2 .tag {
+  background: #ece6d8;
+  color: #1c1b19;
+  border-color: rgba(20, 20, 20, 0.4);
+}
+
+.session-theme-vol2 .tag--red {
+  background: #c82323;
+  border-color: #c82323;
+  color: #ffffff;
+}
+
+.session-theme-vol2 .field__input {
+  background: #ffffff;
+  color: #141414;
+  border: 1.5px solid #141414;
+}
+
+.session-theme-vol2 .field__input::placeholder {
+  color: #6b675f;
+}
+
+.session-theme-vol2 .email-form__status--success {
+  background: hsla(142, 60%, 34%, 0.14);
+  border-color: hsl(142, 55%, 30%);
+  color: hsl(142, 60%, 18%);
+}
+
+.session-theme-vol2 .email-form__status--error {
+  background: hsla(0, 74%, 44%, 0.12);
+  border-color: hsl(0, 74%, 44%);
+  color: hsl(0, 74%, 28%);
+}
+
+.session-theme-vol2 .site-footer {
+  background: hsla(41, 26%, 84%, 0.95);
+  border-top: 2px solid #141414;
+}
+
+.session-theme-vol2 .mobile-drawer {
+  background: #ece6d8;
+  border-bottom: 2px solid #141414;
+}
+
+.session-theme-vol2 .mobile-menu-btn {
+  background: #f8f4eb;
+  color: #141414;
+  border-color: #141414;
+}
+
+@media (max-width: 720px) {
+  .session-theme-vol2 {
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(66, 128, 204, 0.24) 31px,
+        rgba(66, 128, 204, 0.24) 32px
+      );
+  }
+}
+
+/* =====================================================
+   THEME: VOLUME 1 — FREETOWN (Stark Monochrome Printed Handbill + Condensed Type)
+   ===================================================== */
+.session-theme-vol1 {
+  --font-display: 'Bebas Neue', 'Syne', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+
+  --bg-void: hsl(0, 0%, 2.5%);
+  --bg-surface: hsl(0, 0%, 6%);
+  --bg-elevated: hsl(0, 0%, 10%);
+  --bg-bone: hsl(40, 18%, 94%);
+
+  --text-primary: hsl(40, 18%, 94%);
+  --text-secondary: hsl(0, 0%, 72%);
+  --text-muted: hsl(0, 0%, 50%);
+  --text-on-bone: hsl(0, 0%, 4%);
+
+  --accent-red: hsl(40, 18%, 94%);
+  --accent-red-hover: hsl(0, 0%, 100%);
+  --accent-red-soft: hsla(40, 18%, 94%, 0.14);
+  --accent-amber: hsl(0, 0%, 84%);
+  --accent-amber-soft: hsla(0, 0%, 84%, 0.12);
+
+  --border-subtle: hsla(40, 18%, 94%, 0.22);
+  --border-medium: hsla(40, 18%, 94%, 0.48);
+  --border-strong: hsl(40, 18%, 94%);
+
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% 0%, hsla(0, 0%, 100%, 0.05), transparent 64%);
+}
+
+.session-theme-vol1 .display-h1 {
+  font-weight: 400;
+  letter-spacing: 0.045em;
+  font-size: clamp(2.1rem, 4.8vw, 4.35rem);
+}
+
+.session-theme-vol1 .display-h2 {
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+}
+
+.session-theme-vol1 .display-h3 {
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: 1.75rem;
+}
+
+.session-theme-vol1 .btn--primary {
+  background-color: var(--bg-bone);
+  border-color: var(--bg-bone);
+  color: var(--text-on-bone);
+}
+
+.session-theme-vol1 .btn--primary:hover {
+  background-color: #ffffff;
+  color: #050505;
+}
+
+.session-theme-vol1 .tag--red {
+  background: var(--bg-bone);
+  border-color: var(--bg-bone);
+  color: var(--text-on-bone);
+}
+
+.session-theme-vol1 .alumni-card,
+.session-theme-vol1 .past-flyer-frame {
+  border-color: hsla(40, 18%, 94%, 0.34);
+}
+
+.session-theme-vol1 .email-capture {
+  background:
+    linear-gradient(135deg, hsla(40, 18%, 94%, 0.08) 0%, hsl(0, 0%, 6%) 55%),
     var(--bg-surface);
 }

@@ -4,11 +4,12 @@ import { Footer } from './components/Footer';
 import { FlyerLightbox, type LightboxItem } from './components/FlyerLightbox';
 import { LandingPortal } from './pages/LandingPortal';
 import { HomePage } from './pages/HomePage';
-import { PreviousArtistsPage } from './pages/PreviousArtistsPage';
-import { PreviousFlyersPage } from './pages/PreviousFlyersPage';
+import { PastSessionsPage } from './pages/PastSessionsPage';
+import { pastSessions, type PastSessionId } from './data/pastSessions';
 
-function parseHashRoute(): PageRoute {
+function parseHashState(): { page: PageRoute; pastId: PastSessionId } {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+
   if (
     hash === 'current' ||
     hash === 'home' ||
@@ -16,15 +17,34 @@ function parseHashRoute(): PageRoute {
     hash === 'current-djs' ||
     hash === 'email-signup'
   ) {
-    return 'home';
+    return { page: 'home', pastId: 'vol-3' };
   }
-  if (hash === 'artists' || hash === 'previous-artists') return 'artists';
-  if (hash === 'flyers' || hash === 'previous-flyers') return 'flyers';
-  return 'portal';
+
+  if (hash === 'past/vol-1' || hash === 'vol-1') {
+    return { page: 'past', pastId: 'vol-1' };
+  }
+  if (hash === 'past/vol-2' || hash === 'vol-2') {
+    return { page: 'past', pastId: 'vol-2' };
+  }
+  if (
+    hash === 'past' ||
+    hash === 'past/vol-3' ||
+    hash === 'vol-3' ||
+    hash === 'artists' ||
+    hash === 'previous-artists' ||
+    hash === 'flyers' ||
+    hash === 'previous-flyers'
+  ) {
+    return { page: 'past', pastId: 'vol-3' };
+  }
+
+  return { page: 'portal', pastId: 'vol-3' };
 }
 
 export function App() {
-  const [page, setPage] = useState<PageRoute>(() => parseHashRoute());
+  const initial = parseHashState();
+  const [page, setPage] = useState<PageRoute>(initial.page);
+  const [activePastSession, setActivePastSession] = useState<PastSessionId>(initial.pastId);
   const [lightbox, setLightbox] = useState<{
     items: LightboxItem[];
     index: number;
@@ -32,7 +52,11 @@ export function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setPage(parseHashRoute());
+      const next = parseHashState();
+      setPage(next.page);
+      if (next.page === 'past') {
+        setActivePastSession(next.pastId);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -40,28 +64,46 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const titles: Record<PageRoute, string> = {
-      portal: 'SUBHARMONIC SESSIONS',
-      home: 'SUBHARMONIC SESSIONS IV — Current Flyer & Lineup',
-      artists: 'Previous Artists — SUBHARMONIC SESSIONS',
-      flyers: 'Previous Flyers — SUBHARMONIC SESSIONS',
-    };
-    document.title = titles[page];
-  }, [page]);
+    if (page === 'portal') {
+      document.title = 'SUBHARMONIC SESSIONS';
+    } else if (page === 'home') {
+      document.title = 'SUBHARMONIC SESSIONS IV — Current Flyer & Lineup';
+    } else {
+      const currentPast = pastSessions.find((s) => s.id === activePastSession);
+      document.title = `${currentPast?.title ?? 'Past Sessions'} — SUBHARMONIC SESSIONS`;
+    }
+  }, [page, activePastSession]);
 
   const navigateTo = (nextPage: PageRoute) => {
     setPage(nextPage);
-    const hashMap: Record<PageRoute, string> = {
-      portal: '#/',
-      home: '#/current',
-      artists: '#/artists',
-      flyers: '#/flyers',
-    };
-    const nextHash = hashMap[nextPage];
+    const nextHash =
+      nextPage === 'portal'
+        ? '#/'
+        : nextPage === 'home'
+          ? '#/current'
+          : `#/past/${activePastSession}`;
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openPastSession = (sessionId: PastSessionId) => {
+    setActivePastSession(sessionId);
+    setPage('past');
+    const nextHash = `#/past/${sessionId}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const selectPastSession = (sessionId: PastSessionId) => {
+    setActivePastSession(sessionId);
+    const nextHash = `#/past/${sessionId}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
   };
 
   const jumpToEmail = () => {
@@ -83,8 +125,15 @@ export function App() {
     return <LandingPortal onEnter={() => navigateTo('home')} />;
   }
 
+  const activeSessionObj =
+    pastSessions.find((s) => s.id === activePastSession) ?? pastSessions[0];
+  const themeClass =
+    page === 'past'
+      ? `theme-shell ${activeSessionObj.themeClass}`
+      : 'theme-shell session-theme-current';
+
   return (
-    <div className="session-theme-current">
+    <div className={themeClass}>
       <Navbar
         currentPage={page}
         onNavigate={navigateTo}
@@ -93,21 +142,16 @@ export function App() {
 
       {page === 'home' && (
         <HomePage
-          onNavigate={navigateTo}
+          onOpenPastSession={openPastSession}
           onJumpToEmail={jumpToEmail}
           onOpenLightbox={openLightbox}
         />
       )}
 
-      {page === 'artists' && (
-        <PreviousArtistsPage
-          onNavigate={navigateTo}
-          onOpenLightbox={openLightbox}
-        />
-      )}
-
-      {page === 'flyers' && (
-        <PreviousFlyersPage
+      {page === 'past' && (
+        <PastSessionsPage
+          activeSessionId={activePastSession}
+          onSelectSession={selectPastSession}
           onNavigate={navigateTo}
           onOpenLightbox={openLightbox}
         />

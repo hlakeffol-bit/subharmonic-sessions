@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Maximize2, MapPin, Mail, Gift } from 'lucide-react';
 import { currentSession } from '../data/currentSession';
-import { previousArtists } from '../data/previousArtists';
-import { previousFlyers } from '../data/previousFlyers';
+import { pastSessions, type PastSessionId } from '../data/pastSessions';
 import { siteConfig } from '../data/siteConfig';
 import { EmailSignup } from '../components/EmailSignup';
 import type { LightboxItem } from '../components/FlyerLightbox';
-import type { PageRoute } from '../components/Navbar';
 
 interface HomePageProps {
-  onNavigate: (page: PageRoute) => void;
+  onOpenPastSession: (sessionId: PastSessionId) => void;
   onJumpToEmail: () => void;
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
 }
@@ -41,7 +39,11 @@ function getCountdown(targetIso: string): CountdownState {
   };
 }
 
-export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePageProps) {
+export function HomePage({
+  onOpenPastSession,
+  onJumpToEmail,
+  onOpenLightbox,
+}: HomePageProps) {
   const [countdown, setCountdown] = useState<CountdownState>(() =>
     getCountdown(currentSession.targetIso)
   );
@@ -98,10 +100,6 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
       0
     );
   };
-
-  const teaserFlyers = previousFlyers.filter((f) =>
-    ['vol-3-main', 'vol-2-main', 'vol-1-main'].includes(f.id)
-  );
 
   return (
     <main>
@@ -287,9 +285,9 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
                   textTransform: 'uppercase',
                   letterSpacing: '0.08em',
                 }}
-                onClick={() => onNavigate('flyers')}
+                onClick={() => onOpenPastSession('vol-3')}
               >
-                Previous Flyers →
+                Past Sessions →
               </button>
             </div>
           </div>
@@ -311,12 +309,12 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
               </p>
             </div>
             <button
-              id="home-to-prev-artists-btn"
+              id="home-to-past-sessions-btn"
               type="button"
               className="btn btn--ghost"
-              onClick={() => onNavigate('artists')}
+              onClick={() => onOpenPastSession('vol-3')}
             >
-              Previous Artists
+              Past Sessions (Vol. 1–3)
               <ArrowRight size={15} aria-hidden="true" />
             </button>
           </div>
@@ -556,65 +554,48 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
         </div>
       </section>
 
-      {/* ARCHIVE CROSS-NAVIGATION TEASERS */}
+      {/* PAST SESSIONS 3-VOLUME LAUNCHER */}
       <section className="section section--tight">
         <div className="container">
-          <div className="archive-teasers">
-            <div className="teaser-panel">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <span className="mono-label mono-label--red">ARCHIVE // VOL. 1 – VOL. 3</span>
-                <h2 className="display-h2">Previous Artists</h2>
-                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                  Everyone who has played Volumes 1, 2, and 3 across Freetown Boom Boom Room and
-                  Tsunami—with bios and artist cards.
-                </p>
-                <div className="teaser-names">
-                  {previousArtists.map((artist) => (
-                    <span key={artist.id} className="tag">
-                      {artist.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <button
-                  id="teaser-artists-btn"
-                  type="button"
-                  className="btn btn--bone"
-                  onClick={() => onNavigate('artists')}
-                >
-                  Open Previous Artists
-                  <ArrowRight size={15} aria-hidden="true" />
-                </button>
-              </div>
+          <div className="section-head">
+            <div className="section-head__left">
+              <span className="mono-label mono-label--red">ARCHIVE // VOL. 1 – VOL. 3</span>
+              <h2 className="display-h2">Past Sessions</h2>
+              <p className="section-head__desc">
+                Jump into any past volume to see its original flyer, full lineup, and matching artist
+                cards.
+              </p>
             </div>
+          </div>
 
-            <div className="teaser-panel">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <span className="mono-label mono-label--red">ARCHIVE // FLYERS &amp; CARDS</span>
-                <h2 className="display-h2">Previous Flyers</h2>
-                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                  Browse all previous flyers from Volume 1, Volume 2, and Volume 3 plus artist
-                  spotlight cards.
-                </p>
-                <div className="teaser-thumbs">
-                  {teaserFlyers.map((flyer) => (
-                    <img key={flyer.id} src={flyer.image} alt={flyer.alt} />
-                  ))}
+          <div className="home-past-grid">
+            {pastSessions.map((session) => (
+              <button
+                key={session.id}
+                id={`home-past-card-${session.id}`}
+                type="button"
+                className="home-past-card"
+                onClick={() => onOpenPastSession(session.id)}
+              >
+                <div className="home-past-card__media">
+                  <img src={session.flyer.image} alt={session.flyer.alt} />
                 </div>
-              </div>
-              <div>
-                <button
-                  id="teaser-flyers-btn"
-                  type="button"
-                  className="btn btn--bone"
-                  onClick={() => onNavigate('flyers')}
-                >
-                  Open Previous Flyers
-                  <ArrowRight size={15} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+                <div className="home-past-card__body">
+                  <div className="flyer-card__head">
+                    <span className="mono-label mono-label--red">{session.shortLabel}</span>
+                    <span className="mono-label">{session.date}</span>
+                  </div>
+                  <h3 className="display-h3">{session.venue}</h3>
+                  <p className="flyer-card__lineup">
+                    {session.artists.map((a) => a.name).join(' · ')}
+                  </p>
+                  <span className="home-past-card__cta">
+                    Open {session.shortLabel}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </section>

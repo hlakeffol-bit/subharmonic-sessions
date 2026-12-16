@@ -1007,6 +1007,127 @@
 }
 
 /* ========================
+   COMBINED PAST SESSIONS PAGE
+   ======================== */
+.session-switcher {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.session-switcher__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+}
+
+.session-switcher__title {
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+.session-switcher__meta {
+  font-size: 0.68rem;
+  opacity: 0.78;
+}
+
+.past-session-hero {
+  display: grid;
+  grid-template-columns: minmax(260px, 390px) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+}
+
+.past-flyer-frame {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  padding: 0.7rem;
+  box-shadow: var(--shadow-poster);
+}
+
+.past-session-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.past-lineup-head {
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  margin-bottom: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Home Page 3-Volume Past Sessions Strip */
+.home-past-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.home-past-card {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--t-med) ease, transform var(--t-med) var(--ease-out);
+}
+
+.home-past-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.home-past-card__media {
+  width: 100%;
+  background: #040404;
+  padding: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.home-past-card__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  transition: transform 340ms var(--ease-out);
+}
+
+.home-past-card:hover .home-past-card__media img {
+  transform: scale(1.025);
+}
+
+.home-past-card__body {
+  padding: 1.15rem 1.25rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.home-past-card__cta {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-primary);
+}
+
+/* ========================
    PREVIOUS ARTISTS PAGE
    ======================== */
 .search-input-wrap {
@@ -1375,17 +1496,20 @@
 @media (max-width: 1020px) {
   .hero__grid,
   .rig-grid,
-  .email-capture__grid {
+  .email-capture__grid,
+  .past-session-hero {
     grid-template-columns: 1fr;
   }
 
-  .current-flyer-frame {
+  .current-flyer-frame,
+  .past-flyer-frame {
     max-width: 520px;
     width: 100%;
     margin-inline: auto;
   }
 
-  .flyers-grid {
+  .flyers-grid,
+  .home-past-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1420,6 +1544,8 @@
   .session-notes-grid,
   .session-notes-grid--three,
   .flyers-grid,
+  .home-past-grid,
+  .session-switcher,
   .hero__meta-grid,
   .email-form__row,
   .giveaway-banner {

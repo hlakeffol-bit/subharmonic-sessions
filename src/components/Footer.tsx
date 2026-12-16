@@ -61,18 +61,9 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
                 <button
                   type="button"
                   className="footer-link-btn"
-                  onClick={() => onNavigate('artists')}
+                  onClick={() => onNavigate('past')}
                 >
-                  Previous Artists
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="footer-link-btn"
-                  onClick={() => onNavigate('flyers')}
-                >
-                  Previous Flyers
+                  Past Sessions (Vol. 1 – Vol. 3)
                 </button>
               </li>
               <li>
