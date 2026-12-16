@@ -1,3 +1,4 @@
+import subharmonicLogo from '../assets/subharmonic-logo-wordmark.png';
 import littleSoundsLogo from '../assets/little-sounds-logo.png';
 import duckNMooseLogo from '../assets/duck-n-moose-logo.png';
 import rigPhoto1 from '../assets/rig-photo-1.webp';
@@ -13,6 +14,7 @@ export interface SocialLink {
 export const siteConfig = {
   brandName: 'SUBHARMONIC SESSIONS',
   shortName: 'SUBHARMONIC',
+  logoWordmark: subharmonicLogo,
   region: 'LAFAYETTE / SOUTH LOUISIANA',
   tagline: 'Sound · Production · Curated · Locally',
   subtitle:

@@ -228,37 +228,23 @@ button {
   text-align: left;
 }
 
-.brand-mark__icon {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+.brand-mark__logo {
+  height: 44px;
+  width: auto;
+  display: block;
+  transition: opacity var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
 }
 
-.brand-mark__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.05;
+.brand-mark:hover .brand-mark__logo {
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
-.brand-mark__title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.96rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.brand-mark__sub {
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-top: 2px;
+.footer-wordmark {
+  height: 54px;
+  width: auto;
+  margin-top: 0.65rem;
+  display: block;
 }
 
 .nav-links {

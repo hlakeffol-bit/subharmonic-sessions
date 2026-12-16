@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X, Mail } from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
 
 export type PageRoute = 'home' | 'artists' | 'flyers';
 
@@ -34,18 +35,11 @@ export function Navbar({ currentPage, onNavigate, onJumpToEmail }: NavbarProps) 
             onClick={() => handleNav('home')}
             aria-label="Subharmonic Sessions Home"
           >
-            <span className="brand-mark__icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <rect x="4" y="2.5" width="16" height="7" stroke="#f2eee4" strokeWidth="1.6" />
-                <line x1="7.5" y1="6" x2="16.5" y2="6" stroke="#de1c1c" strokeWidth="1.8" />
-                <rect x="4" y="11" width="16" height="10.5" stroke="#f2eee4" strokeWidth="1.6" />
-                <circle cx="12" cy="16.25" r="3" stroke="#de1c1c" strokeWidth="1.6" />
-              </svg>
-            </span>
-            <span className="brand-mark__text">
-              <span className="brand-mark__title">Subharmonic</span>
-              <span className="brand-mark__sub">Sessions • Lafayette LA</span>
-            </span>
+            <img
+              src={siteConfig.logoWordmark}
+              alt="Subharmonic Sessions"
+              className="brand-mark__logo"
+            />
           </button>
 
           <nav className="nav-links" aria-label="Primary Navigation">

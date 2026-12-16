@@ -90,10 +90,15 @@ export function HomePage({ onNavigate, onJumpToEmail, onOpenLightbox }: HomePage
               <span className="mono-label">{currentSession.venue.name} • SCOTT / LAFAYETTE, LA</span>
             </div>
 
-            <h1 className="display-h1">
-              Subharmonic
-              <br />
-              Sessions {currentSession.editionNumber}
+            <h1 className="hero__logo-lockup">
+              <img
+                src={siteConfig.logoWordmark}
+                alt="Subharmonic Sessions"
+                className="hero__logo-img"
+              />
+              <span className="hero__edition-badge" aria-label={`Volume ${currentSession.editionNumber}`}>
+                {currentSession.editionNumber}
+              </span>
             </h1>
 
             <p className="hero__lead">{currentSession.about}</p>

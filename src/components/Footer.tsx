@@ -14,9 +14,11 @@ export function Footer({ onNavigate, onJumpToEmail }: FooterProps) {
         <div className="footer-grid">
           <div>
             <div className="mono-label mono-label--red">{siteConfig.tagline}</div>
-            <h3 className="display-h3" style={{ marginTop: '0.45rem' }}>
-              {siteConfig.brandName}
-            </h3>
+            <img
+              src={siteConfig.logoWordmark}
+              alt={siteConfig.brandName}
+              className="footer-wordmark"
+            />
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', maxWidth: '42ch', marginTop: '0.6rem' }}>
               {siteConfig.subtitle}
             </p>
