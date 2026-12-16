@@ -139,7 +139,7 @@ export const currentSession = {
           name: 'GZZRD',
           origin: 'Baton Rouge, LA',
           genres: ['Deep Dub', '140', 'Trap'],
-          bio: 'Baton Rouge producer and DJ bringing Deep Dub, 140, and Trap. Returning to Subharmonic Sessions after closing out both Volume 1 and Volume 2 at Freetown Boom Boom Room.',
+          bio: 'Baton Rouge producer and DJ bringing Deep Dub, 140, and Trap. Returning to Subharmonic Sessions after closing out Volume 2 at Freetown Boom Boom Room.',
           thumbImage: thumbGzzrd,
           cardImage: cardGzzrd,
           cardAlt: 'Subharmonic Sessions IV artist card for Gzzrd by @magii.png',
